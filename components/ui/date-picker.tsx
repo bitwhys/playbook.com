@@ -1,47 +1,46 @@
 // Tremor Date Picker [v1.0.5]
 
-'use client'
+"use client"
 
-import { Time } from '@internationalized/date'
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  type PopoverContentProps,
-} from './popover'
+import { Time } from "@internationalized/date"
+import { CalendarBlankIcon, MinusIcon } from "@phosphor-icons/react"
 import {
   AriaTimeFieldProps,
   TimeValue,
   useDateSegment,
   useTimeField,
-} from '@react-aria/datepicker'
+} from "@react-aria/datepicker"
 import {
-  useTimeFieldState,
   type DateFieldState,
   type DateSegment,
-} from '@react-stately/datepicker'
-import { CalendarBlankIcon, MinusIcon } from '@phosphor-icons/react'
+  useTimeFieldState,
+} from "@react-stately/datepicker"
 import {
   endOfMonth,
   format,
   isSameDay,
+  type Locale,
   startOfDay,
   startOfMonth,
-  type Locale,
-} from 'date-fns'
-import { enUS } from 'date-fns/locale'
-import * as React from 'react'
-import { cn, tv, type VariantProps } from 'tailwind-variants'
-import { focusInput, focusRing, hasErrorInput } from './control-styles'
-
-import { Button } from './button'
-import { Calendar as CalendarPrimitive, type Matcher } from './calendar'
+} from "date-fns"
+import { enUS } from "date-fns/locale"
+import * as React from "react"
+import { cn, tv, type VariantProps } from "tailwind-variants"
+import { Button } from "./button"
+import { Calendar as CalendarPrimitive, type Matcher } from "./calendar"
+import { focusInput, focusRing, hasErrorInput } from "./control-styles"
+import {
+  Popover,
+  PopoverContent,
+  type PopoverContentProps,
+  PopoverTrigger,
+} from "./popover"
 
 //#region TimeInput
 // ============================================================================
 
 function uses12HourClock(locale: string) {
-  return new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions()
+  return new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions()
     .hour12
 }
 
@@ -66,8 +65,8 @@ const TimeSegment = ({ segment, state }: TimeSegmentProps) => {
 
   const { segmentProps } = useDateSegment(segment, state, ref)
 
-  const isColon = segment.type === 'literal' && segment.text === ':'
-  const isSpace = segment.type === 'literal' && segment.text === ' '
+  const isColon = segment.type === "literal" && segment.text === ":"
+  const isSpace = segment.type === "literal" && segment.text === " "
 
   const isDecorator = isColon || isSpace
 
@@ -77,47 +76,47 @@ const TimeSegment = ({ segment, state }: TimeSegmentProps) => {
       ref={ref}
       className={cn(
         // base
-        'relative block w-full appearance-none rounded-md border px-2.5 py-1.5 text-left uppercase tabular-nums shadow-xs outline-hidden transition sm:text-sm',
+        "relative block w-full appearance-none rounded-md border px-2.5 py-1.5 text-left uppercase tabular-nums shadow-xs outline-hidden transition sm:text-sm",
         // border color
-        'border-line-strong',
+        "border-line-strong",
         // text color
-        'text-ink',
+        "text-ink",
         // background color
-        'bg-surface-raised',
+        "bg-surface-raised",
         // focus
         focusInput,
         // invalid (optional)
-        'invalid:border-red-500 invalid:ring-2 invalid:ring-red-200 group-aria-invalid/time-input:border-red-500 group-aria-invalid/time-input:ring-2 group-aria-invalid/time-input:ring-red-200 dark:group-aria-invalid/time-input:ring-red-400/20',
+        "invalid:border-red-500 invalid:ring-2 invalid:ring-red-200 group-aria-invalid/time-input:border-red-500 group-aria-invalid/time-input:ring-2 group-aria-invalid/time-input:ring-red-200 dark:group-aria-invalid/time-input:ring-red-400/20",
         {
-          'w-fit! border-none bg-transparent px-0 text-gray-400 shadow-none':
+          "w-fit! border-none bg-transparent px-0 text-gray-400 shadow-none":
             isDecorator,
           hidden: isSpace,
-          'border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-500':
+          "border-gray-300 bg-gray-100 text-gray-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-500":
             state.isDisabled,
-          'bg-transparent! text-gray-400!': !segment.isEditable,
-        }
+          "bg-transparent! text-gray-400!": !segment.isEditable,
+        },
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none block w-full text-left text-gray-700 sm:text-sm',
+          "pointer-events-none block w-full text-left text-gray-700 sm:text-sm",
           {
             hidden: !segment.isPlaceholder,
-            'h-0': !segment.isPlaceholder,
-          }
+            "h-0": !segment.isPlaceholder,
+          },
         )}
       >
         {segment.placeholder}
       </span>
-      {segment.isPlaceholder ? ' ' : segment.text}
+      {segment.isPlaceholder ? " " : segment.text}
     </div>
   )
 }
 
 type TimeInputProps = { locale: string } & Omit<
   AriaTimeFieldProps<TimeValue>,
-  'label' | 'shouldForceLeadingZeros' | 'description' | 'errorMessage'
+  "label" | "shouldForceLeadingZeros" | "description" | "errorMessage"
 >
 
 const TimeInput = React.forwardRef<HTMLDivElement, TimeInputProps>(
@@ -126,7 +125,7 @@ const TimeInput = React.forwardRef<HTMLDivElement, TimeInputProps>(
 
     React.useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
       ref,
-      () => innerRef?.current
+      () => innerRef?.current,
     )
 
     const state = useTimeFieldState({
@@ -143,7 +142,7 @@ const TimeInput = React.forwardRef<HTMLDivElement, TimeInputProps>(
         shouldForceLeadingZeros: true,
       },
       state,
-      innerRef
+      innerRef,
     )
 
     return (
@@ -157,9 +156,9 @@ const TimeInput = React.forwardRef<HTMLDivElement, TimeInputProps>(
         ))}
       </div>
     )
-  }
+  },
 )
-TimeInput.displayName = 'TimeInput'
+TimeInput.displayName = "TimeInput"
 
 //#region Trigger
 // ============================================================================
@@ -167,21 +166,21 @@ TimeInput.displayName = 'TimeInput'
 const triggerStyles = tv({
   base: [
     // base
-    'peer flex w-full cursor-pointer appearance-none items-center gap-x-2 truncate rounded-md border px-3 py-2 shadow-xs outline-hidden transition-all sm:text-sm',
+    "peer flex w-full cursor-pointer appearance-none items-center gap-x-2 truncate rounded-md border px-3 py-2 shadow-xs outline-hidden transition-all sm:text-sm",
     // background color
-    'bg-surface-raised',
+    "bg-surface-raised",
     // border color
-    'border-line-strong',
+    "border-line-strong",
     // text color
-    'text-ink',
+    "text-ink",
     // placeholder color
-    'placeholder:text-ink-placeholder',
+    "placeholder:text-ink-placeholder",
     // hover
-    'hover:bg-gray-50 dark:hover:bg-gray-950/50',
+    "hover:bg-gray-50 dark:hover:bg-gray-950/50",
     // disabled
-    'disabled:pointer-events-none',
-    'disabled:bg-gray-100 disabled:text-gray-400',
-    'dark:disabled:border-gray-800 dark:disabled:bg-gray-800 dark:disabled:text-gray-500',
+    "disabled:pointer-events-none",
+    "disabled:bg-gray-100 disabled:text-gray-400",
+    "dark:disabled:border-gray-800 dark:disabled:bg-gray-800 dark:disabled:text-gray-500",
     // focus
     focusInput,
     // invalid (optional)
@@ -195,14 +194,15 @@ const triggerStyles = tv({
 })
 
 interface TriggerProps
-  extends React.ComponentProps<'button'>, VariantProps<typeof triggerStyles> {
+  extends React.ComponentProps<"button">,
+    VariantProps<typeof triggerStyles> {
   placeholder?: string
 }
 
 const Trigger = React.forwardRef<HTMLButtonElement, TriggerProps>(
   (
     { className, children, placeholder, hasError, ...props }: TriggerProps,
-    forwardedRef
+    forwardedRef,
   ) => {
     return (
       <PopoverTrigger
@@ -223,10 +223,10 @@ const Trigger = React.forwardRef<HTMLButtonElement, TriggerProps>(
         </span>
       </PopoverTrigger>
     )
-  }
+  },
 )
 
-Trigger.displayName = 'DatePicker.Trigger'
+Trigger.displayName = "DatePicker.Trigger"
 
 //#region Popover
 // ============================================================================
@@ -236,8 +236,8 @@ function CalendarPopover({ className, ...props }: PopoverContentProps) {
     <PopoverContent
       {...props}
       className={cn(
-        'w-fit max-h-(--available-height) max-w-[95vw] overflow-auto overscroll-contain p-0 text-sm',
-        className
+        "w-fit max-h-(--available-height) max-w-[95vw] overflow-auto overscroll-contain p-0 text-sm",
+        className,
       )}
       initialFocus={false}
       side="bottom"
@@ -288,19 +288,19 @@ const PresetContainer = <TPreset extends Preset, TValue>({
               title={preset.label}
               className={cn(
                 // base
-                'relative w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-sm border px-2.5 py-1.5 text-left text-base shadow-xs outline-hidden transition-all sm:border-none sm:py-2 sm:text-sm sm:shadow-none',
+                "relative w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-sm border px-2.5 py-1.5 text-left text-base shadow-xs outline-hidden transition-all sm:border-none sm:py-2 sm:text-sm sm:shadow-none",
                 // text color
-                'text-gray-700 dark:text-gray-300',
+                "text-gray-700 dark:text-gray-300",
                 // border color
-                'border-line',
+                "border-line",
                 // focus
                 focusRing,
                 // background color
-                'focus-visible:bg-gray-100 dark:focus-visible:bg-gray-900',
-                'hover:bg-gray-100 dark:hover:bg-gray-900',
+                "focus-visible:bg-gray-100 dark:focus-visible:bg-gray-900",
+                "hover:bg-gray-100 dark:hover:bg-gray-900",
                 {
-                  'bg-surface-sunken': matchesCurrent(valueOf(preset)),
-                }
+                  "bg-surface-sunken": matchesCurrent(valueOf(preset)),
+                },
               )}
               onClick={() => onSelect(valueOf(preset))}
               type="button"
@@ -315,7 +315,7 @@ const PresetContainer = <TPreset extends Preset, TValue>({
   )
 }
 
-PresetContainer.displayName = 'DatePicker.PresetContainer'
+PresetContainer.displayName = "DatePicker.PresetContainer"
 
 //#region Date Picker Shared
 // ============================================================================
@@ -323,17 +323,17 @@ PresetContainer.displayName = 'DatePicker.PresetContainer'
 const formatDate = (
   date: Date,
   locale: Locale,
-  includeTime?: boolean
+  includeTime?: boolean,
 ): string => {
   const usesAmPm = uses12HourClock(locale.code)
   let dateString: string
 
   if (includeTime) {
     dateString = usesAmPm
-      ? format(date, 'dd MMM, yyyy h:mm a', { locale })
-      : format(date, 'dd MMM, yyyy HH:mm', { locale })
+      ? format(date, "dd MMM, yyyy h:mm a", { locale })
+      : format(date, "dd MMM, yyyy HH:mm", { locale })
   } else {
-    dateString = format(date, 'dd MMM, yyyy', { locale })
+    dateString = format(date, "dd MMM, yyyy", { locale })
   }
 
   return dateString
@@ -372,23 +372,23 @@ interface PickerProps extends CalendarProps {
   id?: string
   // Customize the date picker for different languages.
   translations?: Translations
-  align?: 'center' | 'end' | 'start'
-  'aria-invalid'?: boolean
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-required'?: boolean
+  align?: "center" | "end" | "start"
+  "aria-invalid"?: boolean
+  "aria-label"?: string
+  "aria-labelledby"?: string
+  "aria-required"?: boolean
 }
 
 //#region Single Date Picker
 // ============================================================================
 
-interface SingleProps extends Omit<PickerProps, 'translations'> {
+interface SingleProps extends Omit<PickerProps, "translations"> {
   controlled: boolean
   presets?: DatePreset[]
   defaultValue?: Date
   value?: Date
   onChange?: (date: Date | undefined) => void
-  translations?: Omit<Translations, 'range'>
+  translations?: Omit<Translations, "range">
 }
 
 const SingleDatePicker = ({
@@ -402,12 +402,12 @@ const SingleDatePicker = ({
   disableNavigation,
   className,
   showTimePicker,
-  placeholder = 'Select date',
+  placeholder = "Select date",
   hasError,
   translations,
   enableYearNavigation = false,
   locale = enUS,
-  align = 'center',
+  align = "center",
   ...props
 }: SingleProps) => {
   const [open, setOpen] = React.useState(false)
@@ -416,7 +416,7 @@ const SingleDatePicker = ({
   const [date, setDate] = React.useState(committed)
   const [month, setMonth] = React.useState(committed)
   const [time, setTime] = React.useState<TimeValue | null>(() =>
-    timeOf(committed)
+    timeOf(committed),
   )
 
   const onCancel = () => setOpen(false)
@@ -459,16 +459,16 @@ const SingleDatePicker = ({
         disabled={disabled}
         className={className}
         hasError={hasError}
-        aria-required={props.required || props['aria-required']}
-        aria-invalid={props['aria-invalid']}
-        aria-label={props['aria-label']}
-        aria-labelledby={props['aria-labelledby']}
+        aria-required={props.required || props["aria-required"]}
+        aria-invalid={props["aria-invalid"]}
+        aria-label={props["aria-label"]}
+        aria-labelledby={props["aria-labelledby"]}
       >
         {formattedDate}
       </Trigger>
       <CalendarPopover
         align={align}
-        aria-label={props['aria-label'] ?? placeholder}
+        aria-label={props["aria-label"] ?? placeholder}
       >
         <div className="flex">
           <div className="flex flex-col sm:flex-row sm:items-start">
@@ -476,8 +476,8 @@ const SingleDatePicker = ({
               <div className="flex w-full items-center overflow-auto border-b border-line p-2 sm:w-40 sm:shrink-0 sm:border-r sm:border-b-0">
                 <div className="sm:w-full">
                   <PresetContainer
-                    valueOf={(preset) => preset.date}
-                    matchesCurrent={(presetDate) =>
+                    valueOf={preset => preset.date}
+                    matchesCurrent={presetDate =>
                       !!date && isSameDay(date, presetDate)
                     }
                     presets={presets}
@@ -522,7 +522,7 @@ const SingleDatePicker = ({
                   type="button"
                   onClick={onCancel}
                 >
-                  {translations?.cancel ?? 'Cancel'}
+                  {translations?.cancel ?? "Cancel"}
                 </Button>
                 <Button
                   variant="primary"
@@ -530,7 +530,7 @@ const SingleDatePicker = ({
                   type="button"
                   onClick={onApply}
                 >
-                  {translations?.apply ?? 'Apply'}
+                  {translations?.apply ?? "Apply"}
                 </Button>
               </div>
             </div>
@@ -564,10 +564,10 @@ const RangeDatePicker = ({
   enableYearNavigation = false,
   locale = enUS,
   showTimePicker,
-  placeholder = 'Select date range',
+  placeholder = "Select date range",
   hasError,
   translations,
-  align = 'center',
+  align = "center",
   className,
   ...props
 }: RangeProps) => {
@@ -577,10 +577,10 @@ const RangeDatePicker = ({
   const [range, setRange] = React.useState(committed)
   const [month, setMonth] = React.useState(committed?.from)
   const [startTime, setStartTime] = React.useState<TimeValue | null>(() =>
-    timeOf(committed?.from)
+    timeOf(committed?.from),
   )
   const [endTime, setEndTime] = React.useState<TimeValue | null>(() =>
-    timeOf(committed?.to)
+    timeOf(committed?.to),
   )
 
   const onCancel = () => setOpen(false)
@@ -602,16 +602,16 @@ const RangeDatePicker = ({
             from: withTime(nextRange.from, startTime),
             to: withTime(nextRange.to, endTime),
           }
-        : nextRange
+        : nextRange,
     )
     if (nextRange?.from) setMonth(nextRange.from)
   }
 
   const onTimeChange = (
     nextTime: TimeValue | null,
-    position: 'start' | 'end'
+    position: "start" | "end",
   ) => {
-    if (position === 'start') {
+    if (position === "start") {
       setStartTime(nextTime)
       if (range) setRange({ ...range, from: withTime(range.from, nextTime) })
     } else {
@@ -622,7 +622,7 @@ const RangeDatePicker = ({
 
   const displayed = open ? range : committed
   const displayRange = displayed
-    ? `${displayed.from ? formatDate(displayed.from, locale, showTimePicker) : ''} - ${displayed.to ? formatDate(displayed.to, locale, showTimePicker) : ''}`
+    ? `${displayed.from ? formatDate(displayed.from, locale, showTimePicker) : ""} - ${displayed.to ? formatDate(displayed.to, locale, showTimePicker) : ""}`
     : null
 
   const onApply = () => {
@@ -639,16 +639,16 @@ const RangeDatePicker = ({
         disabled={disabled}
         className={className}
         hasError={hasError}
-        aria-required={props.required || props['aria-required']}
-        aria-invalid={props['aria-invalid']}
-        aria-label={props['aria-label']}
-        aria-labelledby={props['aria-labelledby']}
+        aria-required={props.required || props["aria-required"]}
+        aria-invalid={props["aria-invalid"]}
+        aria-label={props["aria-label"]}
+        aria-labelledby={props["aria-labelledby"]}
       >
         {displayRange}
       </Trigger>
       <CalendarPopover
         align={align}
-        aria-label={props['aria-label'] ?? placeholder}
+        aria-label={props["aria-label"] ?? placeholder}
       >
         <div className="flex">
           <div className="flex flex-col overflow-x-auto sm:flex-row sm:items-start">
@@ -656,8 +656,8 @@ const RangeDatePicker = ({
               <div className="flex w-full items-center overflow-auto border-b border-line p-2 sm:w-40 sm:shrink-0 sm:border-r sm:border-b-0">
                 <div className="sm:w-full">
                   <PresetContainer
-                    valueOf={(preset) => preset.dateRange}
-                    matchesCurrent={(presetRange) =>
+                    valueOf={preset => preset.dateRange}
+                    matchesCurrent={presetRange =>
                       !!range?.from &&
                       !!range.to &&
                       !!presetRange.from &&
@@ -686,7 +686,7 @@ const RangeDatePicker = ({
                 initialFocus
                 classNames={{
                   months:
-                    'flex flex-row divide-x divide-gray-200 dark:divide-gray-800 overflow-x-auto',
+                    "flex flex-row divide-x divide-gray-200 dark:divide-gray-800 overflow-x-auto",
                 }}
                 {...props}
                 fromDate={props.fromDate ?? props.fromDay}
@@ -697,12 +697,12 @@ const RangeDatePicker = ({
                 <div className="flex items-center justify-evenly gap-x-3 border-t border-line p-3">
                   <div className="flex flex-1 items-center gap-x-2">
                     <span className="text-ink-muted">
-                      {translations?.start ?? 'Start'}:
+                      {translations?.start ?? "Start"}:
                     </span>
                     <TimeInput
                       locale={locale.code}
                       value={startTime}
-                      onChange={(v) => onTimeChange(v, 'start')}
+                      onChange={v => onTimeChange(v, "start")}
                       aria-label="Start date time"
                       isDisabled={!range?.from}
                       isRequired={props.required}
@@ -714,12 +714,12 @@ const RangeDatePicker = ({
                   />
                   <div className="flex flex-1 items-center gap-x-2">
                     <span className="text-ink-muted">
-                      {translations?.end ?? 'End'}:
+                      {translations?.end ?? "End"}:
                     </span>
                     <TimeInput
                       locale={locale.code}
                       value={endTime}
-                      onChange={(v) => onTimeChange(v, 'end')}
+                      onChange={v => onTimeChange(v, "end")}
                       aria-label="End date time"
                       isDisabled={!range?.to}
                       isRequired={props.required}
@@ -730,8 +730,8 @@ const RangeDatePicker = ({
               <div className="border-t border-gray-200 p-3 sm:flex sm:items-center sm:justify-between dark:border-gray-800">
                 <p className="tabular-nums text-ink">
                   <span className="text-gray-700 dark:text-gray-300">
-                    {translations?.range ?? 'Range'}:
-                  </span>{' '}
+                    {translations?.range ?? "Range"}:
+                  </span>{" "}
                   <span className="font-medium">{displayRange}</span>
                 </p>
                 <div className="mt-2 flex items-center gap-x-2 sm:mt-0">
@@ -741,7 +741,7 @@ const RangeDatePicker = ({
                     type="button"
                     onClick={onCancel}
                   >
-                    {translations?.cancel ?? 'Cancel'}
+                    {translations?.cancel ?? "Cancel"}
                   </Button>
                   <Button
                     variant="primary"
@@ -749,7 +749,7 @@ const RangeDatePicker = ({
                     type="button"
                     onClick={onApply}
                   >
-                    {translations?.apply ?? 'Apply'}
+                    {translations?.apply ?? "Apply"}
                   </Button>
                 </div>
               </div>
@@ -766,7 +766,7 @@ const RangeDatePicker = ({
 
 function validatePresets(
   presets: readonly (DateRangePreset | DatePreset)[],
-  rules: CalendarProps
+  rules: CalendarProps,
 ) {
   const {
     fromDate,
@@ -795,7 +795,7 @@ function validatePresets(
 
   for (const preset of presets) {
     const dates =
-      'date' in preset
+      "date" in preset
         ? [preset.date]
         : [preset.dateRange.from, preset.dateRange.to]
 
@@ -808,7 +808,7 @@ function validatePresets(
         (maximum !== undefined && day > maximum)
       ) {
         throw new Error(
-          `Preset "${preset.label}" is outside the calendar bounds.`
+          `Preset "${preset.label}" is outside the calendar bounds.`,
         )
       }
     }
@@ -834,12 +834,12 @@ const DatePicker = ({ presets, ...props }: SingleDatePickerProps) => {
     <SingleDatePicker
       presets={presets}
       {...props}
-      controlled={'value' in props}
+      controlled={"value" in props}
     />
   )
 }
 
-DatePicker.displayName = 'DatePicker'
+DatePicker.displayName = "DatePicker"
 
 type RangeDatePickerProps = {
   presets?: DateRangePreset[]
@@ -857,17 +857,17 @@ const DateRangePicker = ({ presets, ...props }: RangeDatePickerProps) => {
     <RangeDatePicker
       presets={presets}
       {...props}
-      controlled={'value' in props}
+      controlled={"value" in props}
     />
   )
 }
 
-DateRangePicker.displayName = 'DateRangePicker'
+DateRangePicker.displayName = "DateRangePicker"
 
 export {
   DatePicker,
-  DateRangePicker,
   type DatePreset,
   type DateRange,
+  DateRangePicker,
   type DateRangePreset,
 }

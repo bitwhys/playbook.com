@@ -8,12 +8,12 @@ For the first RAS and draft explorer, keep the joined Parquet snapshot in the da
 
 Start with a question a reader can ask. “What happens to Win Shares if I change points produced?” needs a formula and a handful of inputs. “Which 2024 wide receivers scored at least 8?” needs a small searchable table. “How does a quarterback's efficiency change across seasons, opponents, and downs?” may need a query engine.
 
-| Reader experience | Execute the calculation in | What the reader pays | What the publisher takes on |
-| --- | --- | --- | --- |
-| Guided calculation with known inputs | A small React widget with a pure calculation function | Widget JavaScript and immediate local recalculation | Keep the formula and worked example in agreement |
-| Search, filter, and sort a compact public snapshot | DuckDB at publish time, JavaScript for interactive filters | One projected table download and local processing | Regenerate and version the published table |
-| Repeated groupings or joins over public data | DuckDB-Wasm in a browser worker loaded by the explorer | Worker and engine startup, data reads, device memory | Serve compatible assets and operate the explorer across browsers |
-| Large joins, shared expensive queries, or controlled source access | Native DuckDB in the Next.js Node.js runtime | A request for each uncached interaction and a bounded result | Package native dependencies, provision compute, manage concurrency and cache results |
+| Reader experience                                                  | Execute the calculation in                                 | What the reader pays                                         | What the publisher takes on                                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Guided calculation with known inputs                               | A small React widget with a pure calculation function      | Widget JavaScript and immediate local recalculation          | Keep the formula and worked example in agreement                                     |
+| Search, filter, and sort a compact public snapshot                 | DuckDB at publish time, JavaScript for interactive filters | One projected table download and local processing            | Regenerate and version the published table                                           |
+| Repeated groupings or joins over public data                       | DuckDB-Wasm in a browser worker loaded by the explorer     | Worker and engine startup, data reads, device memory         | Serve compatible assets and operate the explorer across browsers                     |
+| Large joins, shared expensive queries, or controlled source access | Native DuckDB in the Next.js Node.js runtime               | A request for each uncached interaction and a bounded result | Package native dependencies, provision compute, manage concurrency and cache results |
 
 Read-only access makes publishing snapshots attractive. The choice of runtime depends on where the bytes must travel, how often the reader changes the question, and who may see the source rows. A public Parquet file exposes every column it contains, including columns omitted from the interface.
 
@@ -41,14 +41,14 @@ Playbook's page component owns metadata and framing, MDX owns the explanation, a
 
 The reference measurement used the November 24 local build of `statistics-slam-dunk/data/processed/draft_ras.parquet`. Its grain is one row per draft pick. The separate RAS/combine workshop starts with one row per RAS record and therefore has a different denominator. Use the draft-pick snapshot for questions about drafted players. A question about the probability of being drafted also needs prospects who went undrafted and an explicit treatment of unknown outcomes. [RAS/combine workshop](ras-combine-data-wrangling-workshop.md)
 
-| Local measurement | Result |
-| --- | ---: |
-| Rows / distinct pick IDs | 12,927 / 12,927 |
-| Draft years | 1980–2026 |
-| Picks with a recorded RAS | 7,978 (61.7%) |
-| Joined Parquet file | 1,272,854 bytes, one row group |
-| Eight-column table as gzip-compressed DuckDB CLI JSON | 269,154 bytes |
-| Playground's 1.32.0 EH Wasm binary, gzip-compressed | 7,695,325 bytes |
+| Local measurement                                     |                         Result |
+| ----------------------------------------------------- | -----------------------------: |
+| Rows / distinct pick IDs                              |                12,927 / 12,927 |
+| Draft years                                           |                      1980–2026 |
+| Picks with a recorded RAS                             |                  7,978 (61.7%) |
+| Joined Parquet file                                   | 1,272,854 bytes, one row group |
+| Eight-column table as gzip-compressed DuckDB CLI JSON |                  269,154 bytes |
+| Playground's 1.32.0 EH Wasm binary, gzip-compressed   |                7,695,325 bytes |
 
 The Wasm engine alone was about 29 times the size of the projected table. The worker, application library, extensions, and query data have their own costs. One row group means a matching year filter cannot discard that group as a unit. DuckDB can still read only the required columns. A view avoids materializing an extra copy of the source table, while joins, aggregation, and result conversion still use memory. [DuckDB Parquet partial reads](https://duckdb.org/docs/2.0/data/parquet/overview#partial-reading)
 
@@ -103,11 +103,11 @@ A promising trial is multi-season passing analysis where a reader repeatedly cha
 
 The inspected `stats.bitwhys.co` playground had `@duckdb/duckdb-wasm` 1.32.0 locally installed, Arrow `^17.0.0` in that package's dependencies, and matching EH and MVP binaries under `public/duckdb`. Its app manifest and lockfile did not declare DuckDB-Wasm, and its routes did not demonstrate an end-to-end integration. Treat those files as measurements from a prototype. Declare and lock the chosen package in the project that actually builds the explorer.
 
-| Concern | Playground pin (1.32.0) | DuckDB 2.0 documentation |
-| --- | --- | --- |
-| Bundle selection | Select an `eh` or `mvp` module paired with its matching browser worker for the single-threaded setup. | Use `base` for single-threaded operation. The optional `threads` bundle also needs a pthread worker and cross-origin isolation. |
-| Extensions | Verify the extensions used by the trial against the pinned runtime. The installed `DuckDBConfig` type omits `extensionRepository`. | The documented config includes `extensionRepository`. Threaded extensions require builds for the matching `wasm_threads` platform. |
-| Arrow | Let the pinned client resolve its compatible Arrow dependency. Match that dependency if importing Arrow directly. | Check the chosen package's manifest and test conversions with the actual column types. |
+| Concern          | Playground pin (1.32.0)                                                                                                            | DuckDB 2.0 documentation                                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Bundle selection | Select an `eh` or `mvp` module paired with its matching browser worker for the single-threaded setup.                              | Use `base` for single-threaded operation. The optional `threads` bundle also needs a pthread worker and cross-origin isolation.    |
+| Extensions       | Verify the extensions used by the trial against the pinned runtime. The installed `DuckDBConfig` type omits `extensionRepository`. | The documented config includes `extensionRepository`. Threaded extensions require builds for the matching `wasm_threads` platform. |
+| Arrow            | Let the pinned client resolve its compatible Arrow dependency. Match that dependency if importing Arrow directly.                  | Check the chosen package's manifest and test conversions with the actual column types.                                             |
 
 Deploy worker and module files under a release-specific URL. Have the build fail if a required pair is missing. Retain older assets while cached pages can reference them. Same-origin assets simplify worker loading. Self-hosting the worker still leaves extension delivery to account for. Check the actual requests made by a cold Parquet query, the deployment's content security policy, and extension availability before relying on offline use or third-party hosting. [DuckDB 2.0 bundle selection and threading](https://duckdb.org/docs/2.0/clients/wasm/instantiation) · [DuckDB Wasm deployment](https://duckdb.org/docs/2.0/clients/wasm/deploying_duckdb_wasm)
 
@@ -138,13 +138,13 @@ FROM read_parquet('draft_ras.parquet')
 WHERE season = 2024 AND position = 'WR';
 ```
 
-| Check | What to observe |
-| --- | --- |
-| Metric correctness | On the reference snapshot the query returns **35 / 33 / 24**. Test zero matches, missing scores, ties, and a page change. Compare identities as well as counts. |
+| Check                        | What to observe                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Metric correctness           | On the reference snapshot the query returns **35 / 33 / 24**. Test zero matches, missing scores, ties, and a page change. Compare identities as well as counts.                                                                                                                                                                                                                |
 | Passing explorer correctness | Group by player ID and specify whether each row represents a player or player-team stint. Count official attempts for completion percentage. Define the eligible play set separately for EPA. A count of filtered play rows is insufficient to establish either denominator. [nflverse passing definitions](https://nflreadr.nflverse.com/articles/dictionary_team_stats.html) |
-| Cold first visit | On a representative phone with an empty cache, record time to readable article, first usable filtered result, and bytes transferred for app, worker, engine, extensions, and dataset. Check that other articles load independently. |
-| Repeated interaction | With the same data loaded, exercise several filters and a burst of slider updates. Record time until the final correct chart appears. Check peak memory where available and repeat after switching explorers. |
-| Delivery and recovery | Open a shared URL in a fresh tab, check history navigation, interrupt the dataset or extension download, and retry. Confirm a new deployment can still serve assets referenced by an older open tab. |
-| Server deployment | If using native DuckDB, compare cold and warm requests under overlapping load. Verify that cache entries follow dataset releases and access scope. |
+| Cold first visit             | On a representative phone with an empty cache, record time to readable article, first usable filtered result, and bytes transferred for app, worker, engine, extensions, and dataset. Check that other articles load independently.                                                                                                                                            |
+| Repeated interaction         | With the same data loaded, exercise several filters and a burst of slider updates. Record time until the final correct chart appears. Check peak memory where available and repeat after switching explorers.                                                                                                                                                                  |
+| Delivery and recovery        | Open a shared URL in a fresh tab, check history navigation, interrupt the dataset or extension download, and retry. Confirm a new deployment can still serve assets referenced by an older open tab.                                                                                                                                                                           |
+| Server deployment            | If using native DuckDB, compare cold and warm requests under overlapping load. Verify that cache entries follow dataset releases and access scope.                                                                                                                                                                                                                             |
 
 Record the snapshot, engine version, browser and device, hosting configuration, and observed timings alongside the decision. The RAS byte measurements support starting with a compact table. For a larger exploration, the reason to adopt Wasm is measured improvement for the reader who asks several questions in one visit.

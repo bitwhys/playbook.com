@@ -1,10 +1,9 @@
 export function ExplorationPreview({
   variant,
 }: {
-  variant: 'bars' | 'curve' | 'scatter'
+  variant: "bars" | "curve" | "scatter"
 }) {
   return (
-    // eslint-disable-next-line tailwindcss/classnames-order
     <div className="relative p-6 sm:p-10 size-full">
       <span className="absolute top-4 left-5 text-xs text-gray-11">
         Sample exploration
@@ -20,7 +19,7 @@ export function ExplorationPreview({
           stroke="currentColor"
           className="text-gray-7"
         />
-        {[50, 90, 130].map((y) => (
+        {[50, 90, 130].map(y => (
           <path
             key={y}
             d={`M40 ${y}H450`}
@@ -29,7 +28,7 @@ export function ExplorationPreview({
             className="text-gray-6"
           />
         ))}
-        {variant === 'bars' &&
+        {variant === "bars" &&
           [52, 87, 69, 119, 98, 142, 127].map((height, i) => (
             <rect
               key={i}
@@ -39,10 +38,10 @@ export function ExplorationPreview({
               height={height}
               rx="2"
               fill="currentColor"
-              className={i === 5 ? 'text-brand-9' : 'text-gray-7'}
+              className={i === 5 ? "text-brand-9" : "text-gray-7"}
             />
           ))}
-        {variant === 'curve' && (
+        {variant === "curve" && (
           <>
             <path
               d="M40 165C130 165 135 30 240 30S350 165 450 165"
@@ -65,7 +64,7 @@ export function ExplorationPreview({
             />
           </>
         )}
-        {variant === 'scatter' && (
+        {variant === "scatter" && (
           <>
             <path
               d="M60 155L430 40"
@@ -94,7 +93,7 @@ export function ExplorationPreview({
                 cy={y}
                 r="6"
                 fill="currentColor"
-                className={i % 3 === 0 ? 'text-brand-9' : 'text-gray-8'}
+                className={i % 3 === 0 ? "text-brand-9" : "text-gray-8"}
               />
             ))}
           </>

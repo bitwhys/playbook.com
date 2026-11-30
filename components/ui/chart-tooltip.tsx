@@ -1,14 +1,14 @@
-'use client'
+"use client"
 
-import { useEffect, useRef } from 'react'
-import type { TooltipContentProps } from 'recharts'
+import { useEffect, useRef } from "react"
+import type { TooltipContentProps } from "recharts"
+import { cn } from "tailwind-variants"
 import {
-  getColorClassName,
-  isChartDatum,
   type AvailableChartColorsKeys,
   type ChartDatum,
-} from '@/lib/chart-utils'
-import { cn } from 'tailwind-variants'
+  getColorClassName,
+  isChartDatum,
+} from "@/lib/chart-utils"
 
 type TooltipItem = {
   category: string
@@ -28,21 +28,21 @@ export type TooltipProps = {
 export function normalizeChartTooltip(
   { active, label, payload }: TooltipContentProps,
   index: string,
-  colors: ReadonlyMap<string, AvailableChartColorsKeys>
+  colors: ReadonlyMap<string, AvailableChartColorsKeys>,
 ): TooltipProps {
   const entries: TooltipItem[] = []
   const seen = new Set<string>()
 
   for (const item of payload ?? []) {
-    const category = typeof item.dataKey === 'string' ? item.dataKey : item.name
+    const category = typeof item.dataKey === "string" ? item.dataKey : item.name
     const row: unknown = item.payload
 
     if (
-      item.type === 'none' ||
-      typeof category !== 'string' ||
+      item.type === "none" ||
+      typeof category !== "string" ||
       !colors.has(category) ||
       seen.has(category) ||
-      typeof item.value !== 'number' ||
+      typeof item.value !== "number" ||
       !Number.isFinite(item.value) ||
       !isChartDatum(row)
     ) {
@@ -54,7 +54,7 @@ export function normalizeChartTooltip(
       category,
       value: item.value,
       index: row[index],
-      color: colors.get(category) ?? 'gray',
+      color: colors.get(category) ?? "gray",
       type: item.type,
       payload: row,
     })
@@ -84,8 +84,8 @@ export function ChartTooltip({
   return (
     <div
       className={cn(
-        'rounded-md border border-line bg-surface-raised text-sm text-ink shadow-md',
-        className
+        "rounded-md border border-line bg-surface-raised text-sm text-ink shadow-md",
+        className,
       )}
     >
       {label !== undefined && (
@@ -103,8 +103,8 @@ export function ChartTooltip({
               <span
                 aria-hidden
                 className={cn(
-                  'h-[3px] w-3.5 shrink-0 rounded-full',
-                  getColorClassName(color, 'bg')
+                  "h-[3px] w-3.5 shrink-0 rounded-full",
+                  getColorClassName(color, "bg"),
                 )}
               />
               {category}
@@ -127,8 +127,8 @@ export function ChartTooltipObserver({
   onChange?: (tooltip: TooltipProps) => void
 }) {
   const previous = useRef<{
-    active: TooltipProps['active']
-    label: TooltipProps['label']
+    active: TooltipProps["active"]
+    label: TooltipProps["label"]
   } | null>(null)
 
   useEffect(() => {

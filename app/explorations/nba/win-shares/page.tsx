@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import PageTemplate from '@/components/page-template'
-import { getExploration } from '@/lib/explorations'
-import Content from './content.mdx'
+import type { Metadata } from "next"
+import Link from "next/link"
+import PageTemplate from "@/components/page-template"
+import { getExploration } from "@/lib/explorations"
+import Content from "./content.mdx"
 
-const entry = getExploration('nba', 'win-shares')
+const entry = getExploration("nba", "win-shares")
 
 export const metadata: Metadata = {
   title: entry.title,

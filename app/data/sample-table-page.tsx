@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import PageTemplate from '@/components/page-template'
+import Link from "next/link"
+import PageTemplate from "@/components/page-template"
 import {
   Table,
   TableBody,
@@ -9,7 +9,7 @@ import {
   TableHeaderCell,
   TableRoot,
   TableRow,
-} from '@/components/ui/table'
+} from "@/components/ui/table"
 
 type SampleTablePageProps = {
   title: string
@@ -43,7 +43,7 @@ export function SampleTablePage({
             </TableCaption>
             <TableHead className="border-b border-line bg-surface-raised">
               <TableRow>
-                {columns.map((column) => (
+                {columns.map(column => (
                   <TableHeaderCell
                     key={column}
                     scope="col"
@@ -55,7 +55,7 @@ export function SampleTablePage({
               </TableRow>
             </TableHead>
             <TableBody className="divide-line dark:divide-line">
-              {rows.map((row) => (
+              {rows.map(row => (
                 <TableRow key={row.id}>
                   {columns.map((column, index) => (
                     <TableCell

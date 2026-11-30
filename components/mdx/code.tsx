@@ -1,9 +1,9 @@
-import { highlight, Pre, type RawCode } from 'codehike/code'
+import { highlight, Pre, type RawCode } from "codehike/code"
 
 export async function Code({ codeblock }: { codeblock: RawCode }) {
-  'use cache'
+  "use cache"
 
-  const highlighted = await highlight(codeblock, 'github-from-css')
+  const highlighted = await highlight(codeblock, "github-from-css")
 
   return (
     <figure className="my-6 min-w-0 overflow-hidden rounded-xl border border-line">
@@ -17,7 +17,7 @@ export async function Code({ codeblock }: { codeblock: RawCode }) {
         style={highlighted.style}
         tabIndex={0}
         aria-label={
-          codeblock.meta || `${codeblock.lang || 'Plain text'} code example`
+          codeblock.meta || `${codeblock.lang || "Plain text"} code example`
         }
         className="overflow-x-auto p-4 text-sm leading-relaxed focus-visible:outline-2 focus-visible:-outline-offset-2"
       />

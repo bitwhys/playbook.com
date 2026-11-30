@@ -1,6 +1,6 @@
-'use client'
+"use client"
 
-import { useId, useState } from 'react'
+import { useId, useState } from "react"
 
 export function SampleSizeWidget() {
   const id = useId()
@@ -23,15 +23,15 @@ export function SampleSizeWidget() {
         max={1000}
         step={10}
         value={sampleSize}
-        onChange={(event) => setSampleSize(Number(event.target.value))}
+        onChange={event => setSampleSize(Number(event.target.value))}
         aria-describedby={`${id}-description`}
         className="my-5 block w-full accent-current"
       />
       <output htmlFor={id} className="block text-lg" aria-live="polite">
-        Standard error:{' '}
+        Standard error:{" "}
         <strong className="font-mono tabular-nums">
           {(standardError * 100).toFixed(2)}
-        </strong>{' '}
+        </strong>{" "}
         percentage points
       </output>
       <div

@@ -1,31 +1,30 @@
 @import "@radix-ui/colors/black-alpha.css";
 @import "@radix-ui/colors/white-alpha.css";
 
-@import '@radix-ui/colors/sand.css';
-@import '@radix-ui/colors/sand-dark.css';
-@import '@radix-ui/colors/sand-alpha.css';
-@import '@radix-ui/colors/sand-dark-alpha.css';
+@import "@radix-ui/colors/sand.css";
+@import "@radix-ui/colors/sand-dark.css";
+@import "@radix-ui/colors/sand-alpha.css";
+@import "@radix-ui/colors/sand-dark-alpha.css";
 
-@import '@radix-ui/colors/orange.css';
-@import '@radix-ui/colors/orange-dark.css';
-@import '@radix-ui/colors/orange-alpha.css';
-@import '@radix-ui/colors/orange-dark-alpha.css';
+@import "@radix-ui/colors/orange.css";
+@import "@radix-ui/colors/orange-dark.css";
+@import "@radix-ui/colors/orange-alpha.css";
+@import "@radix-ui/colors/orange-dark-alpha.css";
 
-@import '@radix-ui/colors/cyan.css';
-@import '@radix-ui/colors/cyan-dark.css';
-@import '@radix-ui/colors/cyan-alpha.css';
-@import '@radix-ui/colors/cyan-dark-alpha.css';
+@import "@radix-ui/colors/cyan.css";
+@import "@radix-ui/colors/cyan-dark.css";
+@import "@radix-ui/colors/cyan-alpha.css";
+@import "@radix-ui/colors/cyan-dark-alpha.css";
 
-@import '@radix-ui/colors/gold.css';
-@import '@radix-ui/colors/gold-dark.css';
-@import '@radix-ui/colors/gold-alpha.css';
-@import '@radix-ui/colors/gold-dark-alpha.css';
+@import "@radix-ui/colors/gold.css";
+@import "@radix-ui/colors/gold-dark.css";
+@import "@radix-ui/colors/gold-alpha.css";
+@import "@radix-ui/colors/gold-dark-alpha.css";
 
-@import '@radix-ui/colors/tomato.css';
-@import '@radix-ui/colors/tomato-dark.css';
-@import '@radix-ui/colors/tomato-alpha.css';
-@import '@radix-ui/colors/tomato-dark-alpha.css';
-
+@import "@radix-ui/colors/tomato.css";
+@import "@radix-ui/colors/tomato-dark.css";
+@import "@radix-ui/colors/tomato-alpha.css";
+@import "@radix-ui/colors/tomato-dark-alpha.css";
 
 /* * * * * * * * * * * * * * * * * * * */
 /*                                     */
@@ -60,7 +59,6 @@
     }
   }
 }
-
 
 /* * * * * * * * * * * * * * * * * * * */
 /*                                     */
@@ -130,7 +128,6 @@
   }
 }
 
-
 /* * * * * * * * * * * * * * * * * * * */
 /*                                     */
 /*             Gold (Accent)           */
@@ -198,4 +195,3 @@
     }
   }
 }
-

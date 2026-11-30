@@ -1,8 +1,11 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 import {
+  type AxisDomain,
   Bar,
+  type BarRectangleItem,
+  type BarShapeProps,
   CartesianGrid,
   Label,
   BarChart as RechartsBarChart,
@@ -11,31 +14,27 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-  type AxisDomain,
-  type BarRectangleItem,
-  type BarShapeProps,
-} from 'recharts'
-
+} from "recharts"
+import { cn } from "tailwind-variants"
 import {
   AvailableChartColors,
   type AvailableChartColorsKeys,
-  isChartDatum,
-  isSelectedBar,
   type BarSelection,
   type ChartDatum,
   constructCategoryColors,
   getColorClassName,
-  getYAxisDomain,
   getEndpointTicks,
-} from '@/lib/chart-utils'
-import { cn } from 'tailwind-variants'
-import { ChartLegend } from './chart-legend'
+  getYAxisDomain,
+  isChartDatum,
+  isSelectedBar,
+} from "@/lib/chart-utils"
+import { ChartLegend } from "./chart-legend"
 import {
   ChartTooltip,
-  normalizeChartTooltip,
   ChartTooltipObserver,
+  normalizeChartTooltip,
   type TooltipProps,
-} from './chart-tooltip'
+} from "./chart-tooltip"
 
 const renderShape = (
   props: BarShapeProps,
@@ -43,20 +42,20 @@ const renderShape = (
   activeBar: BarSelection | undefined,
   activeLegend: string | undefined,
   strokeClass: string,
-  layout: string
+  layout: string,
 ) => {
   let { x, width, y, height } = props
   let lineX1, lineY1, lineX2, lineY2
 
-  if (layout === 'horizontal' && height < 0) {
+  if (layout === "horizontal" && height < 0) {
     y += height
     height = Math.abs(height) // height must be a positive number
-  } else if (layout === 'vertical' && width < 0) {
+  } else if (layout === "vertical" && width < 0) {
     x += width
     width = Math.abs(width) // width must be a positive number
   }
 
-  if (layout === 'horizontal') {
+  if (layout === "horizontal") {
     lineX1 = x
     lineY1 = y
     lineX2 = x + width
@@ -105,7 +104,7 @@ const renderShape = (
 }
 
 type BaseEventProps = {
-  eventType: 'category' | 'bar'
+  eventType: "category" | "bar"
   categoryClicked: string
   [key: string]: unknown
 }
@@ -124,7 +123,7 @@ interface BarChartVariantProps extends React.HTMLAttributes<HTMLDivElement> {
   showYAxis?: boolean
   showGridLines?: boolean
   yAxisWidth?: number
-  intervalType?: 'preserveStartEnd' | 'equidistantPreserveStart'
+  intervalType?: "preserveStartEnd" | "equidistantPreserveStart"
   showTooltip?: boolean
   showLegend?: boolean
   autoMinValue?: boolean
@@ -137,12 +136,12 @@ interface BarChartVariantProps extends React.HTMLAttributes<HTMLDivElement> {
   barCategoryGap?: string | number
   xAxisLabel?: string
   yAxisLabel?: string
-  type?: 'default' | 'stacked' | 'percent'
-  legendPosition?: 'left' | 'center' | 'right'
+  type?: "default" | "stacked" | "percent"
+  legendPosition?: "left" | "center" | "right"
   tooltipCallback?: (tooltipCallbackContent: TooltipProps) => void
   customTooltip?: React.ComponentType<TooltipProps>
   syncId?: string
-  layout?: 'vertical' | 'horizontal'
+  layout?: "vertical" | "horizontal"
 }
 
 const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
@@ -159,7 +158,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
       showYAxis = true,
       showGridLines = true,
       yAxisWidth = 56,
-      intervalType = 'equidistantPreserveStart',
+      intervalType = "equidistantPreserveStart",
       showTooltip = true,
       showLegend = true,
       autoMinValue = false,
@@ -169,16 +168,16 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
       className,
       onValueChange,
       enableLegendSlider = false,
-      barCategoryGap = '2%',
+      barCategoryGap = "2%",
       tickGap = 5,
       xAxisLabel,
       yAxisLabel,
-      type = 'default',
-      legendPosition = 'right',
+      type = "default",
+      legendPosition = "right",
       tooltipCallback,
       customTooltip,
       syncId,
-      layout = 'horizontal',
+      layout = "horizontal",
       ...other
     } = props
     const CustomTooltip = customTooltip
@@ -186,13 +185,13 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
       (!showXAxis && !showYAxis) || (startEndOnly && !showYAxis) ? 0 : 20
     const [legendHeight, setLegendHeight] = React.useState(60)
     const [activeLegend, setActiveLegend] = React.useState<string | undefined>(
-      undefined
+      undefined,
     )
     const categoryColors = constructCategoryColors(categories, colors)
     const [activeBar, setActiveBar] = React.useState<BarSelection>()
     const yAxisDomain = getYAxisDomain(autoMinValue, minValue, maxValue)
     const hasOnValueChange = !!onValueChange
-    const stacked = type === 'stacked' || type === 'percent'
+    const stacked = type === "stacked" || type === "percent"
 
     function valueToPercent(value: number) {
       return `${(value * 100).toFixed(0)}%`
@@ -201,7 +200,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
     function onBarClick(
       bar: BarRectangleItem,
       category: string,
-      event: React.MouseEvent
+      event: React.MouseEvent,
     ) {
       event.stopPropagation()
       if (!onValueChange) return
@@ -217,7 +216,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
       setActiveBar({ category, bar })
       onValueChange({
         ...(isChartDatum(bar.payload) ? bar.payload : {}),
-        eventType: 'bar',
+        eventType: "bar",
         categoryClicked: category,
       })
     }
@@ -230,7 +229,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
       } else {
         setActiveLegend(dataKey)
         onValueChange?.({
-          eventType: 'category',
+          eventType: "category",
           categoryClicked: dataKey,
         })
       }
@@ -240,8 +239,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
     return (
       <div
         ref={forwardedRef}
-        className={cn('h-80 w-full', className)}
-
+        className={cn("h-80 w-full", className)}
         {...other}
       >
         <ResponsiveContainer>
@@ -262,53 +260,53 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
               right: yAxisLabel ? 5 : undefined,
               top: 10,
             }}
-            stackOffset={type === 'percent' ? 'expand' : undefined}
+            stackOffset={type === "percent" ? "expand" : undefined}
             layout={layout}
             barCategoryGap={barCategoryGap}
             syncId={syncId}
           >
             {showGridLines ? (
               <CartesianGrid
-                className={cn('stroke-gray-100 stroke-1 dark:stroke-gray-900')}
-                horizontal={layout !== 'vertical'}
-                vertical={layout === 'vertical'}
+                className={cn("stroke-gray-100 stroke-1 dark:stroke-gray-900")}
+                horizontal={layout !== "vertical"}
+                vertical={layout === "vertical"}
               />
             ) : null}
             <XAxis
               hide={!showXAxis}
               tick={{
                 transform:
-                  layout !== 'vertical' ? 'translate(0, 6)' : undefined,
+                  layout !== "vertical" ? "translate(0, 6)" : undefined,
               }}
               fill=""
               stroke=""
               className={cn(
                 // base
-                'text-xs',
+                "text-xs",
                 // text fill
-                'mt-4 fill-ink-muted'
+                "mt-4 fill-ink-muted",
               )}
               tickLine={false}
               axisLine={false}
               minTickGap={tickGap}
-              tickFormatter={(value) => xValueFormatter(String(value))}
-              {...(layout !== 'vertical'
+              tickFormatter={value => xValueFormatter(String(value))}
+              {...(layout !== "vertical"
                 ? {
                     padding: {
                       left: paddingValue,
                       right: paddingValue,
                     },
                     dataKey: index,
-                    interval: startEndOnly ? 'preserveStartEnd' : intervalType,
+                    interval: startEndOnly ? "preserveStartEnd" : intervalType,
                     ticks: startEndOnly
                       ? getEndpointTicks(data, index)
                       : undefined,
                   }
                 : {
-                    type: 'number',
+                    type: "number",
                     domain: yAxisDomain as AxisDomain,
                     tickFormatter:
-                      type === 'percent' ? valueToPercent : valueFormatter,
+                      type === "percent" ? valueToPercent : valueFormatter,
                     allowDecimals: allowDecimals,
                   })}
             >
@@ -326,28 +324,28 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
               width={yAxisWidth}
               hide={!showYAxis}
               axisLine={false}
-              tickLine={layout === 'horizontal' && true}
+              tickLine={layout === "horizontal" && true}
               tickSize={6}
               fill=""
               stroke=""
               className={cn(
                 // base
-                'text-xs',
+                "text-xs",
                 // text fill
-                'fill-gray-500 stroke-gray-800 dark:fill-gray-500 dark:stroke-gray-300'
+                "fill-gray-500 stroke-gray-800 dark:fill-gray-500 dark:stroke-gray-300",
               )}
               tick={{
                 transform:
-                  layout !== 'vertical'
-                    ? 'translate(-3, 0)'
-                    : 'translate(0, 0)',
+                  layout !== "vertical"
+                    ? "translate(-3, 0)"
+                    : "translate(0, 0)",
               }}
-              {...(layout !== 'vertical'
+              {...(layout !== "vertical"
                 ? {
-                    type: 'number',
+                    type: "number",
                     domain: yAxisDomain as AxisDomain,
                     tickFormatter:
-                      type === 'percent' ? valueToPercent : valueFormatter,
+                      type === "percent" ? valueToPercent : valueFormatter,
                     allowDecimals: allowDecimals,
                   }
                 : {
@@ -355,14 +353,14 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
                     ticks: startEndOnly
                       ? getEndpointTicks(data, index)
                       : undefined,
-                    type: 'category',
-                    interval: 'equidistantPreserveStart',
+                    type: "category",
+                    interval: "equidistantPreserveStart",
                   })}
             >
               {yAxisLabel && (
                 <Label
                   position="insideLeft"
-                  style={{ textAnchor: 'middle' }}
+                  style={{ textAnchor: "middle" }}
                   angle={-90}
                   offset={-15}
                   className="fill-ink text-sm font-medium"
@@ -372,20 +370,20 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
               )}
             </YAxis>
             <Tooltip
-              wrapperStyle={{ outline: 'none' }}
+              wrapperStyle={{ outline: "none" }}
               isAnimationActive={true}
               animationDuration={100}
-              cursor={{ fill: 'var(--color-line-strong)', opacity: '0.15' }}
+              cursor={{ fill: "var(--color-line-strong)", opacity: "0.15" }}
               offset={20}
               position={{
-                y: layout === 'horizontal' ? 0 : undefined,
-                x: layout === 'horizontal' ? undefined : yAxisWidth + 20,
+                y: layout === "horizontal" ? 0 : undefined,
+                x: layout === "horizontal" ? undefined : yAxisWidth + 20,
               }}
-              content={(props) => {
+              content={props => {
                 const tooltip = normalizeChartTooltip(
                   props,
                   index,
-                  categoryColors
+                  categoryColors,
                 )
 
                 return (
@@ -430,23 +428,23 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
                 }
               />
             ) : null}
-            {categories.map((category) => (
+            {categories.map(category => (
               <Bar
                 className={cn(
-                  getColorClassName(categoryColors.get(category), 'fill'),
-                  onValueChange ? 'cursor-pointer' : ''
+                  getColorClassName(categoryColors.get(category), "fill"),
+                  onValueChange ? "cursor-pointer" : "",
                 )}
                 key={category}
                 name={category}
                 type="linear"
                 dataKey={category}
-                stackId={stacked ? 'stack' : undefined}
+                stackId={stacked ? "stack" : undefined}
                 isAnimationActive={false}
                 fill=""
                 shape={(props: BarShapeProps) => {
                   const strokeClass = getColorClassName(
                     categoryColors.get(category),
-                    'stroke'
+                    "stroke",
                   )
                   return renderShape(
                     props,
@@ -454,7 +452,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
                     activeBar,
                     activeLegend,
                     strokeClass,
-                    layout
+                    layout,
                   )
                 }}
                 onClick={(bar, _, event) => onBarClick(bar, category, event)}
@@ -464,9 +462,9 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartVariantProps>(
         </ResponsiveContainer>
       </div>
     )
-  }
+  },
 )
 
-BarChartVariant.displayName = 'BarChartVariant'
+BarChartVariant.displayName = "BarChartVariant"
 
 export { BarChartVariant, type BarChartVariantProps }

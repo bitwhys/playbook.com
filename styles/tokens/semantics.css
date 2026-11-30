@@ -1,8 +1,12 @@
 @theme {
-  --color-surface: var(--surface);   /* page canvas */
-  --color-surface-raised: var(--surface-raised);   /* cards, docks, popovers */
-  --color-surface-sunken: var(--surface-sunken);   /* wells, recesses, code, chrome grounds */
-  --color-surface-sunken-alt: var(--surface-sunken-alt);  /* alpha well — tints whatever is under it */
+  --color-surface: var(--surface); /* page canvas */
+  --color-surface-raised: var(--surface-raised); /* cards, docks, popovers */
+  --color-surface-sunken: var(
+    --surface-sunken
+  ); /* wells, recesses, code, chrome grounds */
+  --color-surface-sunken-alt: var(
+    --surface-sunken-alt
+  ); /* alpha well — tints whatever is under it */
   --color-surface-hover: var(--surface-hover);
   --color-surface-active: var(--surface-active);
   --color-surface-selected: var(--surface-selected);

@@ -1,9 +1,9 @@
-'use client'
+"use client"
 
 // Adapted from Tremor Raw TabNavigation [v0.0.1].
-import { NavigationMenu } from '@base-ui/react/navigation-menu'
-import { cn } from 'tailwind-variants'
-import { focusRing, type StyledProps } from './control-styles'
+import { NavigationMenu } from "@base-ui/react/navigation-menu"
+import { cn } from "tailwind-variants"
+import { focusRing, type StyledProps } from "./control-styles"
 
 export function TabNavigation({
   className,
@@ -14,8 +14,8 @@ export function TabNavigation({
     <NavigationMenu.Root {...props}>
       <NavigationMenu.List
         className={cn(
-          'flex items-center overflow-x-auto whitespace-nowrap border-b border-line',
-          className
+          "flex items-center overflow-x-auto whitespace-nowrap border-b border-line",
+          className,
         )}
       >
         {children}
@@ -36,11 +36,11 @@ export function TabNavigationLink({
         {...props}
         aria-disabled={disabled || undefined}
         className={cn(
-          'flex items-center justify-center whitespace-nowrap border-b-2 border-transparent px-3 pb-2 text-sm font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink data-active:border-ink data-active:text-ink aria-disabled:opacity-50',
+          "flex items-center justify-center whitespace-nowrap border-b-2 border-transparent px-3 pb-2 text-sm font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink data-active:border-ink data-active:text-ink aria-disabled:opacity-50",
           focusRing,
-          className
+          className,
         )}
-        onClick={(event) => {
+        onClick={event => {
           if (disabled) event.preventDefault()
           else onClick?.(event)
         }}

@@ -1,29 +1,30 @@
 // Tremor Raw Calendar [v0.0.2]
 
-'use client'
+"use client"
 
 import {
   CaretDoubleLeftIcon,
-  CaretLeftIcon,
   CaretDoubleRightIcon,
+  CaretLeftIcon,
   CaretRightIcon,
-} from '@phosphor-icons/react'
-import { addYears, format, isSameMonth } from 'date-fns'
-import * as React from 'react'
+} from "@phosphor-icons/react"
+import { addYears, format, isSameMonth } from "date-fns"
+import * as React from "react"
 import {
   DayPicker,
-  useDayPicker,
-  useDayRender,
-  useNavigation,
   type DayPickerRangeProps,
   type DayPickerSingleProps,
   type DayProps,
-} from 'react-day-picker'
+  useDayPicker,
+  useDayRender,
+  useNavigation,
+} from "react-day-picker"
 
-import { cn } from 'tailwind-variants'
-import { focusRing } from './control-styles'
+import { cn } from "tailwind-variants"
+import { focusRing } from "./control-styles"
 
-interface NavigationButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
+interface NavigationButtonProps
+  extends React.HTMLAttributes<HTMLButtonElement> {
   onClick: () => void
   icon: React.ElementType
   disabled?: boolean
@@ -35,7 +36,7 @@ const NavigationButton = React.forwardRef<
 >(
   (
     { onClick, icon, disabled, ...props }: NavigationButtonProps,
-    forwardedRef
+    forwardedRef,
   ) => {
     const Icon = icon
     return (
@@ -44,20 +45,20 @@ const NavigationButton = React.forwardRef<
         type="button"
         disabled={disabled}
         className={cn(
-          'flex size-8 shrink-0 select-none items-center justify-center rounded-sm border p-1 outline-hidden transition sm:size-[30px]',
+          "flex size-8 shrink-0 select-none items-center justify-center rounded-sm border p-1 outline-hidden transition sm:size-[30px]",
           // text color
-          'text-gray-600 hover:text-gray-800',
-          'dark:text-gray-400 dark:hover:text-gray-200',
+          "text-gray-600 hover:text-gray-800",
+          "dark:text-gray-400 dark:hover:text-gray-200",
           // border color
-          'border-gray-200 dark:border-gray-700',
+          "border-gray-200 dark:border-gray-700",
           // background color
-          'hover:bg-gray-50 active:bg-gray-100',
-          'dark:hover:bg-gray-900 dark:active:bg-gray-800',
+          "hover:bg-gray-50 active:bg-gray-100",
+          "dark:hover:bg-gray-900 dark:active:bg-gray-800",
           // disabled
-          'disabled:pointer-events-none',
-          'disabled:border-gray-200 dark:disabled:border-gray-800',
-          'disabled:text-gray-400 dark:disabled:text-gray-600',
-          focusRing
+          "disabled:pointer-events-none",
+          "disabled:border-gray-200 dark:disabled:border-gray-800",
+          "disabled:text-gray-400 dark:disabled:text-gray-600",
+          focusRing,
         )}
         onClick={onClick}
         {...props}
@@ -65,33 +66,33 @@ const NavigationButton = React.forwardRef<
         <Icon className="size-full shrink-0" />
       </button>
     )
-  }
+  },
 )
 
-NavigationButton.displayName = 'NavigationButton'
+NavigationButton.displayName = "NavigationButton"
 
 type OmitKeys<T, K extends keyof T> = {
   [P in keyof T as P extends K ? never : P]: T[P]
 }
 
-type KeysToOmit = 'showWeekNumber' | 'captionLayout' | 'mode'
+type KeysToOmit = "showWeekNumber" | "captionLayout" | "mode"
 
 type SingleProps = OmitKeys<DayPickerSingleProps, KeysToOmit>
 type RangeProps = OmitKeys<DayPickerRangeProps, KeysToOmit>
 
 type CalendarProps =
   | ({
-      mode: 'single'
+      mode: "single"
     } & SingleProps)
   | ({
       mode?: undefined
     } & SingleProps)
   | ({
-      mode: 'range'
+      mode: "range"
     } & RangeProps)
 
 const Calendar = ({
-  mode = 'single',
+  mode = "single",
   weekStartsOn = 1,
   numberOfMonths = 1,
   enableYearNavigation = false,
@@ -110,35 +111,35 @@ const Calendar = ({
       showOutsideDays={numberOfMonths === 1 ? true : false}
       className={cn(className)}
       classNames={{
-        months: 'flex space-y-0',
-        month: 'space-y-4 p-3',
-        nav: 'gap-1 flex items-center rounded-full size-full justify-between p-4',
-        table: 'w-full border-collapse space-y-1',
+        months: "flex space-y-0",
+        month: "space-y-4 p-3",
+        nav: "gap-1 flex items-center rounded-full size-full justify-between p-4",
+        table: "w-full border-collapse space-y-1",
         head_cell:
-          'w-9 font-medium text-sm sm:text-xs text-center text-ink-placeholder pb-2',
-        row: 'w-full mt-0.5',
-        cell: cn('relative p-0 text-center focus-within:relative', 'text-ink'),
+          "w-9 font-medium text-sm sm:text-xs text-center text-ink-placeholder pb-2",
+        row: "w-full mt-0.5",
+        cell: cn("relative p-0 text-center focus-within:relative", "text-ink"),
         day: cn(
-          'size-9 rounded-sm text-sm text-ink',
-          'hover:bg-surface-hover',
-          focusRing
+          "size-9 rounded-sm text-sm text-ink",
+          "hover:bg-surface-hover",
+          focusRing,
         ),
-        day_today: 'font-semibold',
+        day_today: "font-semibold",
         day_selected: cn(
-          'rounded-sm',
-          'aria-selected:bg-primary aria-selected:text-primary-foreground',
-          'dark:aria-selected:bg-blue-500 dark:aria-selected:text-gray-50'
+          "rounded-sm",
+          "aria-selected:bg-primary aria-selected:text-primary-foreground",
+          "dark:aria-selected:bg-blue-500 dark:aria-selected:text-gray-50",
         ),
         day_disabled:
-          'text-gray-300! dark:text-gray-700! line-through disabled:hover:bg-transparent',
-        day_outside: 'text-ink-placeholder',
+          "text-gray-300! dark:text-gray-700! line-through disabled:hover:bg-transparent",
+        day_outside: "text-ink-placeholder",
         day_range_middle: cn(
-          'rounded-none!',
-          'aria-selected:bg-surface-selected! aria-selected:text-ink!'
+          "rounded-none!",
+          "aria-selected:bg-surface-selected! aria-selected:text-ink!",
         ),
-        day_range_start: 'rounded-r-none rounded-l!',
-        day_range_end: 'rounded-l-none rounded-r!',
-        day_hidden: 'invisible',
+        day_range_start: "rounded-r-none rounded-l!",
+        day_range_end: "rounded-l-none rounded-r!",
+        day_hidden: "invisible",
         ...classNames,
       }}
       components={{
@@ -156,8 +157,8 @@ const Calendar = ({
           } = useNavigation()
           const { numberOfMonths, fromDate, toDate } = useDayPicker()
 
-          const displayIndex = displayMonths.findIndex((month) =>
-            isSameMonth(props.displayMonth, month)
+          const displayIndex = displayMonths.findIndex(month =>
+            isSameMonth(props.displayMonth, month),
           )
           const isFirst = displayIndex === 0
           const isLast = displayIndex === displayMonths.length - 1
@@ -217,7 +218,7 @@ const Calendar = ({
                 aria-live="polite"
                 className="text-sm font-medium capitalize tabular-nums text-ink"
               >
-                {format(props.displayMonth, 'LLLL yyy', { locale })}
+                {format(props.displayMonth, "LLLL yyy", { locale })}
               </div>
 
               <div className="flex items-center gap-1">
@@ -249,7 +250,7 @@ const Calendar = ({
         Day: ({ date, displayMonth }: DayProps) => {
           // DayPicker v8 uses the React 18 ref type, which omits null from the generic.
           const buttonRef = React.useRef<HTMLButtonElement>(
-            null as unknown as HTMLButtonElement
+            null as unknown as HTMLButtonElement,
           )
           const { activeModifiers, buttonProps, divProps, isButton, isHidden } =
             useDayRender(date, displayMonth, buttonRef)
@@ -265,8 +266,8 @@ const Calendar = ({
               <div
                 {...divProps}
                 className={cn(
-                  'flex items-center justify-center',
-                  divProps.className
+                  "flex items-center justify-center",
+                  divProps.className,
                 )}
               />
             )
@@ -284,24 +285,24 @@ const Calendar = ({
               {...buttonPropsRest}
               aria-label={
                 props.labels?.labelDay?.(date, activeModifiers, { locale }) ??
-                format(date, 'PPPP', { locale })
+                format(date, "PPPP", { locale })
               }
               type="button"
-              className={cn('relative', buttonClassName)}
+              className={cn("relative", buttonClassName)}
             >
               {buttonChildren}
               {today && (
                 <span
                   className={cn(
-                    'absolute inset-x-1/2 bottom-1.5 h-0.5 w-4 -translate-x-1/2 rounded-[2px]',
+                    "absolute inset-x-1/2 bottom-1.5 h-0.5 w-4 -translate-x-1/2 rounded-[2px]",
                     {
-                      'bg-primary': !selected,
-                      'bg-white! dark:bg-gray-950!': selected,
-                      'bg-gray-400! dark:bg-gray-600!':
+                      "bg-primary": !selected,
+                      "bg-white! dark:bg-gray-950!": selected,
+                      "bg-gray-400! dark:bg-gray-600!":
                         selected && range_middle,
-                      'bg-gray-400 text-gray-400 dark:bg-gray-400 dark:text-gray-600':
+                      "bg-gray-400 text-gray-400 dark:bg-gray-400 dark:text-gray-600":
                         disabled,
-                    }
+                    },
                   )}
                 />
               )}
@@ -309,7 +310,6 @@ const Calendar = ({
           )
         },
       }}
-
       {...(props as SingleProps & RangeProps)}
     />
   )

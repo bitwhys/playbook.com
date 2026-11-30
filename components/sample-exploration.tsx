@@ -1,16 +1,16 @@
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import PageTemplate from '@/components/page-template'
-import { ExplorationPreview } from '@/components/exploration-preview'
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { ExplorationPreview } from "@/components/exploration-preview"
+import PageTemplate from "@/components/page-template"
 import {
-  getExploration,
-  explorationCategories,
   type ExplorationCategory,
-} from '@/lib/explorations'
+  explorationCategories,
+  getExploration,
+} from "@/lib/explorations"
 
 export function getSampleExploration(
   category: ExplorationCategory,
-  slug: string
+  slug: string,
 ) {
   const entry = getExploration(category, slug)
   if (!entry || !entry.sample) notFound()

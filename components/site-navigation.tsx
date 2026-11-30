@@ -1,49 +1,49 @@
-'use client'
+"use client"
 
-import { useRef } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { NavigationMenu } from '@base-ui/react/navigation-menu'
+import { NavigationMenu } from "@base-ui/react/navigation-menu"
 import {
+  ArrowRightIcon,
   BasketballIcon,
+  CaretDownIcon,
+  ChartScatterIcon,
   FootballIcon,
   FunctionIcon,
-  ChartScatterIcon,
-  CaretDownIcon,
-  ArrowRightIcon,
-} from '@phosphor-icons/react'
+} from "@phosphor-icons/react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useRef } from "react"
 
 const groups = [
   {
-    title: 'Sports',
+    title: "Sports",
     items: [
       {
-        title: 'NBA',
-        href: '/explorations/nba',
-        description: 'Basketball through the numbers.',
+        title: "NBA",
+        href: "/explorations/nba",
+        description: "Basketball through the numbers.",
         icon: BasketballIcon,
       },
       {
-        title: 'NFL',
-        href: '/explorations/nfl',
-        description: 'A statistical view of football.',
+        title: "NFL",
+        href: "/explorations/nfl",
+        description: "A statistical view of football.",
         icon: FootballIcon,
       },
     ],
   },
   {
-    title: 'Foundations',
+    title: "Foundations",
     items: [
       {
-        title: 'Math',
-        href: '/explorations/math',
-        description: 'The ideas behind the analysis.',
+        title: "Math",
+        href: "/explorations/math",
+        description: "The ideas behind the analysis.",
         icon: FunctionIcon,
       },
       {
-        title: 'General',
-        href: '/explorations/general',
-        description: 'Questions, patterns, and possibilities.',
+        title: "General",
+        href: "/explorations/general",
+        description: "Questions, patterns, and possibilities.",
         icon: ChartScatterIcon,
       },
     ],
@@ -52,7 +52,7 @@ const groups = [
 
 // TODO: use semantic tokens instead of raw scale tokens
 const triggerClassName =
-  'flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-gray-3 focus-visible:bg-gray-3 data-popup-open:bg-gray-3 data-active:bg-gray-3'
+  "flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-gray-3 focus-visible:bg-gray-3 data-popup-open:bg-gray-3 data-active:bg-gray-3"
 
 export function SiteNavigation() {
   const navigationRef = useRef<HTMLElement>(null)
@@ -74,7 +74,7 @@ export function SiteNavigation() {
           </NavigationMenu.Trigger>
           <NavigationMenu.Content>
             <div className="grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.1fr]">
-              {groups.map((group) => (
+              {groups.map(group => (
                 <section
                   key={group.title}
                   aria-label={group.title}
@@ -107,7 +107,7 @@ export function SiteNavigation() {
                             </span>
                           </NavigationMenu.Link>
                         </li>
-                      )
+                      ),
                     )}
                   </ul>
                 </section>
@@ -115,7 +115,7 @@ export function SiteNavigation() {
               <div className="drafting-grid p-5 sm:col-span-2 sm:p-7 lg:col-span-1">
                 <NavigationMenu.Link
                   render={<Link href="/explorations" />}
-                  active={pathname === '/explorations'}
+                  active={pathname === "/explorations"}
                   closeOnClick
                   className="flex h-full min-h-40 flex-col rounded-xl border border-line bg-surface-raised p-6 transition-colors hover:bg-gray-3"
                 >
@@ -136,7 +136,7 @@ export function SiteNavigation() {
         <NavigationMenu.Item>
           <NavigationMenu.Link
             render={<Link href="/data" />}
-            active={pathname === '/data' || pathname.startsWith('/data/')}
+            active={pathname === "/data" || pathname.startsWith("/data/")}
             closeOnClick
             className={triggerClassName}
           >
@@ -147,7 +147,7 @@ export function SiteNavigation() {
           <NavigationMenu.Link
             render={<Link href="/notebooks" />}
             active={
-              pathname === '/notebooks' || pathname.startsWith('/notebooks/')
+              pathname === "/notebooks" || pathname.startsWith("/notebooks/")
             }
             closeOnClick
             className={triggerClassName}
@@ -158,10 +158,10 @@ export function SiteNavigation() {
       </NavigationMenu.List>
       <NavigationMenu.Portal>
         <NavigationMenu.Positioner
-          anchor={() => navigationRef.current?.closest('header') ?? null}
+          anchor={() => navigationRef.current?.closest("header") ?? null}
           side="bottom"
           align="start"
-          collisionAvoidance={{ side: 'none', align: 'shift' }}
+          collisionAvoidance={{ side: "none", align: "shift" }}
           className="z-40 w-(--anchor-width) max-w-[calc(100vw-1.5rem)]"
         >
           <NavigationMenu.Popup className="max-h-[min(36rem,70dvh)] overflow-y-auto border-b border-line bg-surface-raised shadow-xl/10 outline-none">

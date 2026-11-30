@@ -1,8 +1,8 @@
 // Tremor Raw Table [v0.0.2]
 
-import React from 'react'
+import React from "react"
 
-import { cn } from 'tailwind-variants'
+import { cn } from "tailwind-variants"
 
 const TableRoot = React.forwardRef<
   HTMLDivElement,
@@ -15,7 +15,7 @@ const TableRoot = React.forwardRef<
   >
     <div
       // make table scrollable on mobile
-      className={cn('w-full overflow-auto whitespace-nowrap', className)}
+      className={cn("w-full overflow-auto whitespace-nowrap", className)}
       {...props}
     >
       {children}
@@ -23,7 +23,7 @@ const TableRoot = React.forwardRef<
   </div>
 ))
 
-TableRoot.displayName = 'TableRoot'
+TableRoot.displayName = "TableRoot"
 
 const Table = React.forwardRef<
   HTMLTableElement,
@@ -31,19 +31,18 @@ const Table = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <table
     ref={forwardedRef}
-
     className={cn(
       // base
-      'w-full caption-bottom border-b',
+      "w-full caption-bottom border-b",
       // border color
-      'border-line',
-      className
+      "border-line",
+      className,
     )}
     {...props}
   />
 ))
 
-Table.displayName = 'Table'
+Table.displayName = "Table"
 
 const TableHead = React.forwardRef<
   HTMLTableSectionElement,
@@ -52,7 +51,7 @@ const TableHead = React.forwardRef<
   <thead ref={forwardedRef} className={cn(className)} {...props} />
 ))
 
-TableHead.displayName = 'TableHead'
+TableHead.displayName = "TableHead"
 
 const TableHeaderCell = React.forwardRef<
   HTMLTableCellElement,
@@ -62,18 +61,18 @@ const TableHeaderCell = React.forwardRef<
     ref={forwardedRef}
     className={cn(
       // base
-      'border-b px-4 py-3.5 text-left text-sm font-semibold',
+      "border-b px-4 py-3.5 text-left text-sm font-semibold",
       // text color
-      'text-ink',
+      "text-ink",
       // border color
-      'border-line',
-      className
+      "border-line",
+      className,
     )}
     {...props}
   />
 ))
 
-TableHeaderCell.displayName = 'TableHeaderCell'
+TableHeaderCell.displayName = "TableHeaderCell"
 
 const TableBody = React.forwardRef<
   HTMLTableSectionElement,
@@ -83,16 +82,16 @@ const TableBody = React.forwardRef<
     ref={forwardedRef}
     className={cn(
       // base
-      'divide-y',
+      "divide-y",
       // divide color
-      'divide-gray-200 dark:divide-gray-800',
-      className
+      "divide-gray-200 dark:divide-gray-800",
+      className,
     )}
     {...props}
   />
 ))
 
-TableBody.displayName = 'TableBody'
+TableBody.displayName = "TableBody"
 
 const TableRow = React.forwardRef<
   HTMLTableRowElement,
@@ -101,15 +100,15 @@ const TableRow = React.forwardRef<
   <tr
     ref={forwardedRef}
     className={cn(
-      '[&_td:last-child]:pr-4 [&_th:last-child]:pr-4',
-      '[&_td:first-child]:pl-4 [&_th:first-child]:pl-4',
-      className
+      "[&_td:last-child]:pr-4 [&_th:last-child]:pr-4",
+      "[&_td:first-child]:pl-4 [&_th:first-child]:pl-4",
+      className,
     )}
     {...props}
   />
 ))
 
-TableRow.displayName = 'TableRow'
+TableRow.displayName = "TableRow"
 
 const TableCell = React.forwardRef<
   HTMLTableCellElement,
@@ -119,16 +118,16 @@ const TableCell = React.forwardRef<
     ref={forwardedRef}
     className={cn(
       // base
-      'p-4 text-sm',
+      "p-4 text-sm",
       // text color
-      'text-gray-600 dark:text-gray-400',
-      className
+      "text-gray-600 dark:text-gray-400",
+      className,
     )}
     {...props}
   />
 ))
 
-TableCell.displayName = 'TableCell'
+TableCell.displayName = "TableCell"
 
 const TableFoot = React.forwardRef<
   HTMLTableSectionElement,
@@ -139,19 +138,19 @@ const TableFoot = React.forwardRef<
       ref={forwardedRef}
       className={cn(
         // base
-        'border-t text-left font-medium',
+        "border-t text-left font-medium",
         // text color
-        'text-ink',
+        "text-ink",
         // border color
-        'border-line',
-        className
+        "border-line",
+        className,
       )}
       {...props}
     />
   )
 })
 
-TableFoot.displayName = 'TableFoot'
+TableFoot.displayName = "TableFoot"
 
 const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
@@ -161,16 +160,16 @@ const TableCaption = React.forwardRef<
     ref={forwardedRef}
     className={cn(
       // base
-      'mt-3 px-3 text-center text-sm',
+      "mt-3 px-3 text-center text-sm",
       // text color
-      'text-ink-muted',
-      className
+      "text-ink-muted",
+      className,
     )}
     {...props}
   />
 ))
 
-TableCaption.displayName = 'TableCaption'
+TableCaption.displayName = "TableCaption"
 
 export {
   Table,

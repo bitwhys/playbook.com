@@ -1,11 +1,11 @@
-'use client'
+"use client"
 
 // Tremor Raw BarList [v0.1.0]
 
-import React from 'react'
+import React from "react"
 
-import { cn } from 'tailwind-variants'
-import { focusRing } from './control-styles'
+import { cn } from "tailwind-variants"
+import { focusRing } from "./control-styles"
 
 type Bar<T> = T & {
   key?: string
@@ -14,73 +14,72 @@ type Bar<T> = T & {
   name: string
 }
 
-interface BarListProps<
-  T = unknown,
-> extends React.HTMLAttributes<HTMLDivElement> {
+interface BarListProps<T = unknown>
+  extends React.HTMLAttributes<HTMLDivElement> {
   data: Bar<T>[]
   valueFormatter?: (value: number) => string
   showAnimation?: boolean
   onValueChange?: (payload: Bar<T>) => void
-  sortOrder?: 'ascending' | 'descending' | 'none'
+  sortOrder?: "ascending" | "descending" | "none"
 }
 
 function BarListInner<T>(
   {
     data = [],
-    valueFormatter = (value) => value.toString(),
+    valueFormatter = value => value.toString(),
     showAnimation = false,
     onValueChange,
-    sortOrder = 'descending',
+    sortOrder = "descending",
     className,
     ...props
   }: BarListProps<T>,
-  forwardedRef: React.ForwardedRef<HTMLDivElement>
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
 ) {
   const sortedData = React.useMemo(() => {
-    if (sortOrder === 'none') {
+    if (sortOrder === "none") {
       return data
     }
     return [...data].sort((a, b) => {
-      return sortOrder === 'ascending' ? a.value - b.value : b.value - a.value
+      return sortOrder === "ascending" ? a.value - b.value : b.value - a.value
     })
   }, [data, sortOrder])
 
   const widths = React.useMemo(() => {
     const maxValue = sortedData.reduce(
       (maximum, { value }) => Math.max(maximum, Math.abs(value)),
-      0
+      0,
     )
-    return sortedData.map((item) =>
+    return sortedData.map(item =>
       item.value === 0
         ? 0
-        : Math.max((Math.abs(item.value) / maxValue) * 100, 2)
+        : Math.max((Math.abs(item.value) / maxValue) * 100, 2),
     )
   }, [sortedData])
 
-  const rowHeight = 'h-8'
+  const rowHeight = "h-8"
 
   return (
     <div
       ref={forwardedRef}
-      className={cn('flex justify-between space-x-6', className)}
+      className={cn("flex justify-between space-x-6", className)}
       {...props}
     >
       <div className="relative w-full space-y-1.5">
         {sortedData.map((item, index) => (
           <div
             className={cn(
-              'group relative flex w-full items-center rounded-sm',
+              "group relative flex w-full items-center rounded-sm",
               rowHeight,
-              onValueChange && 'hover:bg-surface-hover'
+              onValueChange && "hover:bg-surface-hover",
             )}
             key={item.key ?? item.name}
           >
             <span
               aria-hidden
               className={cn(
-                'absolute inset-y-0 start-0 rounded-sm bg-blue-200 dark:bg-blue-900',
+                "absolute inset-y-0 start-0 rounded-sm bg-blue-200 dark:bg-blue-900",
                 showAnimation &&
-                  'transition-[width] duration-500 motion-reduce:transition-none'
+                  "transition-[width] duration-500 motion-reduce:transition-none",
               )}
               style={{ width: `${widths[index]}%` }}
             />
@@ -88,8 +87,8 @@ function BarListInner<T>(
               <button
                 aria-label={`Select ${item.name}`}
                 className={cn(
-                  'absolute inset-0 cursor-pointer rounded-sm',
-                  focusRing
+                  "absolute inset-0 cursor-pointer rounded-sm",
+                  focusRing,
                 )}
                 onClick={() => onValueChange(item)}
                 type="button"
@@ -98,8 +97,8 @@ function BarListInner<T>(
             {item.href ? (
               <a
                 className={cn(
-                  'relative z-10 mx-2 truncate rounded-sm text-sm text-ink hover:underline',
-                  focusRing
+                  "relative z-10 mx-2 truncate rounded-sm text-sm text-ink hover:underline",
+                  focusRing,
                 )}
                 href={item.href}
                 rel="noreferrer"
@@ -120,17 +119,17 @@ function BarListInner<T>(
           <div
             key={item.key ?? item.name}
             className={cn(
-              'flex items-center justify-end',
+              "flex items-center justify-end",
               rowHeight,
-              index === sortedData.length - 1 ? 'mb-0' : 'mb-1.5'
+              index === sortedData.length - 1 ? "mb-0" : "mb-1.5",
             )}
           >
             <p
               className={cn(
                 // base
-                'truncate whitespace-nowrap text-sm leading-none',
+                "truncate whitespace-nowrap text-sm leading-none",
                 // text color
-                'text-ink'
+                "text-ink",
               )}
             >
               {valueFormatter(item.value)}
@@ -142,10 +141,10 @@ function BarListInner<T>(
   )
 }
 
-BarListInner.displayName = 'BarList'
+BarListInner.displayName = "BarList"
 
 const BarList = React.forwardRef(BarListInner) as <T>(
-  p: BarListProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> }
+  p: BarListProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> },
 ) => ReturnType<typeof BarListInner>
 
 export { BarList, type BarListProps }

@@ -1,14 +1,14 @@
-'use client'
+"use client"
 
 // Tremor Raw Radio Card [v0.0.1]
 
-import { Radio } from '@base-ui/react/radio'
-import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
-import React from 'react'
+import { Radio } from "@base-ui/react/radio"
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
+import React from "react"
 
-import { cn } from 'tailwind-variants'
-import type { StyledProps } from './control-styles'
-import { focusInput, focusRing } from './control-styles'
+import { cn } from "tailwind-variants"
+import type { StyledProps } from "./control-styles"
+import { focusInput, focusRing } from "./control-styles"
 
 const RadioCardGroup = React.forwardRef<
   HTMLDivElement,
@@ -17,14 +17,13 @@ const RadioCardGroup = React.forwardRef<
   return (
     <RadioGroupPrimitive
       ref={forwardedRef}
-      className={cn('grid gap-2', className)}
-
+      className={cn("grid gap-2", className)}
       {...props}
     />
   )
 })
 
-RadioCardGroup.displayName = 'RadioCardGroup'
+RadioCardGroup.displayName = "RadioCardGroup"
 
 const RadioCardItem = React.forwardRef<
   React.ElementRef<typeof Radio.Root>,
@@ -35,18 +34,18 @@ const RadioCardItem = React.forwardRef<
       ref={forwardedRef}
       className={cn(
         // base
-        'group relative w-full rounded-md border p-4 text-left shadow-xs transition focus:outline-none',
+        "group relative w-full rounded-md border p-4 text-left shadow-xs transition focus:outline-none",
         // background color
-        'bg-surface-raised',
+        "bg-surface-raised",
         // border color
-        'border-line-strong',
-        'data-checked:border-ring',
-        '',
+        "border-line-strong",
+        "data-checked:border-ring",
+        "",
         // disabled
-        'data-disabled:border-gray-100 dark:data-disabled:border-gray-800',
-        'data-disabled:bg-gray-50 data-disabled:shadow-none dark:data-disabled:bg-gray-900',
+        "data-disabled:border-gray-100 dark:data-disabled:border-gray-800",
+        "data-disabled:bg-gray-50 data-disabled:shadow-none dark:data-disabled:bg-gray-900",
         focusInput,
-        className
+        className,
       )}
       {...props}
     >
@@ -55,7 +54,7 @@ const RadioCardItem = React.forwardRef<
   )
 })
 
-RadioCardItem.displayName = 'RadioCardItem'
+RadioCardItem.displayName = "RadioCardItem"
 
 const RadioCardIndicator = React.forwardRef<
   React.ElementRef<typeof Radio.Indicator>,
@@ -65,34 +64,34 @@ const RadioCardIndicator = React.forwardRef<
     <div
       className={cn(
         // base
-        'relative flex size-4 shrink-0 appearance-none items-center justify-center rounded-full border shadow-xs outline-hidden',
+        "relative flex size-4 shrink-0 appearance-none items-center justify-center rounded-full border shadow-xs outline-hidden",
         // border color
-        'border-line-strong',
+        "border-line-strong",
         // background color
-        'bg-surface-raised',
+        "bg-surface-raised",
         // checked
-        'group-data-checked:border-0 group-data-checked:border-transparent group-data-checked:bg-primary',
+        "group-data-checked:border-0 group-data-checked:border-transparent group-data-checked:bg-primary",
         // disabled
-        'group-data-disabled:border-gray-300 group-data-disabled:bg-gray-100 group-data-disabled:text-gray-400',
-        'dark:group-data-disabled:border-gray-700 dark:group-data-disabled:bg-gray-800',
+        "group-data-disabled:border-gray-300 group-data-disabled:bg-gray-100 group-data-disabled:text-gray-400",
+        "dark:group-data-disabled:border-gray-700 dark:group-data-disabled:bg-gray-800",
         // focus
         focusRing,
-        className
+        className,
       )}
     >
       <Radio.Indicator
         ref={forwardedRef}
-        className={cn('flex items-center justify-center')}
+        className={cn("flex items-center justify-center")}
         {...props}
       >
         <div
           className={cn(
             // base
-            'size-1.5 shrink-0 rounded-full',
+            "size-1.5 shrink-0 rounded-full",
             // indicator
-            'bg-white',
+            "bg-white",
             // disabled
-            'group-data-disabled:bg-gray-400 dark:group-data-disabled:bg-gray-500'
+            "group-data-disabled:bg-gray-400 dark:group-data-disabled:bg-gray-500",
           )}
         />
       </Radio.Indicator>
@@ -100,6 +99,6 @@ const RadioCardIndicator = React.forwardRef<
   )
 })
 
-RadioCardIndicator.displayName = 'RadioCardIndicator'
+RadioCardIndicator.displayName = "RadioCardIndicator"
 
 export { RadioCardGroup, RadioCardIndicator, RadioCardItem }

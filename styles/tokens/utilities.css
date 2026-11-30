@@ -30,7 +30,7 @@
     height: 7px;
     border: 1px solid var(--color-gray-6);
     background: var(--color-surface);
-    content: '';
+    content: "";
     pointer-events: none;
   }
 

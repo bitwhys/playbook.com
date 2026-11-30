@@ -1,9 +1,9 @@
-'use client'
+"use client"
 
 // Adapted from Tremor Raw Slider [v0.0.0].
-import { Slider as SliderPrimitive } from '@base-ui/react/slider'
-import { cn } from 'tailwind-variants'
-import { focusRing, type StyledProps } from './control-styles'
+import { Slider as SliderPrimitive } from "@base-ui/react/slider"
+import { cn } from "tailwind-variants"
+import { focusRing, type StyledProps } from "./control-styles"
 
 type SliderValue = number | readonly number[]
 
@@ -13,7 +13,7 @@ export type SliderProps<Value extends SliderValue = number> = StyledProps<
   ariaLabelThumb?: string
   getAriaLabel?: (index: number) => string
   minStepsBetweenThumbs?: number
-  onValueCommit?: SliderPrimitive.Root.Props<Value>['onValueCommitted']
+  onValueCommit?: SliderPrimitive.Root.Props<Value>["onValueCommitted"]
 }
 
 export function Slider<Value extends SliderValue = number>({
@@ -35,8 +35,8 @@ export function Slider<Value extends SliderValue = number>({
     <SliderPrimitive.Root<Value>
       {...props}
       className={cn(
-        'data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full',
-        className
+        "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
+        className,
       )}
       defaultValue={defaultValue}
       minStepsBetweenValues={minStepsBetweenValues}
@@ -51,19 +51,19 @@ export function Slider<Value extends SliderValue = number>({
           <SliderPrimitive.Thumb
             key={index}
             className={cn(
-              'size-[17px] rounded-full border border-line-strong bg-surface-raised shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring data-disabled:opacity-50',
-              focusRing
+              "size-[17px] rounded-full border border-line-strong bg-surface-raised shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring data-disabled:opacity-50",
+              focusRing,
             )}
             getAriaLabel={
               getAriaLabel ??
               (() =>
                 ariaLabelThumb ??
                 (thumbCount === 1
-                  ? 'Value'
+                  ? "Value"
                   : index === 0
-                    ? 'Minimum'
+                    ? "Minimum"
                     : index === thumbCount - 1
-                      ? 'Maximum'
+                      ? "Maximum"
                       : `Value ${index + 1}`))
             }
             index={index}

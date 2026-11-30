@@ -1,29 +1,28 @@
 // Tremor Raw CategoryBar [v0.0.0]
 
-'use client'
+"use client"
 
-import React from 'react'
-
+import React from "react"
+import { cn } from "tailwind-variants"
 import {
   AvailableChartColors,
   AvailableChartColorsKeys,
   getColorClassName,
-} from '@/lib/chart-utils'
-import { cn } from 'tailwind-variants'
+} from "@/lib/chart-utils"
 
-import { Tooltip } from './tooltip'
+import { Tooltip } from "./tooltip"
 
 const getMarkerBgColor = (
   marker: number | undefined,
   values: number[],
-  colors: AvailableChartColorsKeys[]
+  colors: AvailableChartColorsKeys[],
 ): string => {
-  if (marker === undefined) return ''
+  if (marker === undefined) return ""
 
   if (marker === 0) {
     for (let index = 0; index < values.length; index++) {
       if (values[index] > 0) {
-        return getColorClassName(colors[index], 'bg')
+        return getColorClassName(colors[index], "bg")
       }
     }
   }
@@ -32,16 +31,16 @@ const getMarkerBgColor = (
   for (let index = 0; index < values.length; index++) {
     prefixSum += values[index]
     if (prefixSum >= marker) {
-      return getColorClassName(colors[index], 'bg')
+      return getColorClassName(colors[index], "bg")
     }
   }
 
-  return getColorClassName(colors[values.length - 1], 'bg')
+  return getColorClassName(colors[values.length - 1], "bg")
 }
 
 const getPositionLeft = (
   value: number | undefined,
-  maxValue: number
+  maxValue: number,
 ): number => (value && maxValue ? (value / maxValue) * 100 : 0)
 
 const sumNumericArray = (arr: number[]) =>
@@ -73,9 +72,9 @@ const BarLabels = ({ values }: { values: number[] }) => {
     <div
       className={cn(
         // base
-        'relative mb-2 flex h-5 w-full text-sm font-medium',
+        "relative mb-2 flex h-5 w-full text-sm font-medium",
         // text color
-        'text-gray-700 dark:text-gray-300'
+        "text-gray-700 dark:text-gray-300",
       )}
     >
       {labels.map(({ value, width, visible }, index) => (
@@ -86,8 +85,8 @@ const BarLabels = ({ values }: { values: number[] }) => {
         >
           <span
             className={cn(
-              visible ? 'block' : 'hidden',
-              'translate-x-1/2 text-sm tabular-nums'
+              visible ? "block" : "hidden",
+              "translate-x-1/2 text-sm tabular-nums",
             )}
           >
             {value}
@@ -119,11 +118,11 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
       className,
       ...props
     },
-    forwardedRef
+    forwardedRef,
   ) => {
     const markerBgColor = React.useMemo(
       () => getMarkerBgColor(marker?.value, values, colors),
-      [marker, values, colors]
+      [marker, values, colors],
     )
 
     const maxValue = React.useMemo(() => sumNumericArray(values), [values])
@@ -137,7 +136,7 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
 
     const markerPositionLeft: number = React.useMemo(
       () => getPositionLeft(adjustedMarkerValue, maxValue),
-      [adjustedMarkerValue, maxValue]
+      [adjustedMarkerValue, maxValue],
     )
 
     return (
@@ -146,25 +145,24 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
         className={cn(className)}
         aria-label="category bar"
         aria-valuenow={marker?.value}
-
         {...props}
       >
         {showLabels ? <BarLabels values={values} /> : null}
         <div className="relative flex h-2 w-full items-center">
           <div className="flex h-full flex-1 items-center gap-0.5 overflow-hidden rounded-full">
             {values.map((value, index) => {
-              const barColor = colors[index] ?? 'gray'
+              const barColor = colors[index] ?? "gray"
               const percentage = (value / maxValue) * 100
               return (
                 <div
                   key={`item-${index}`}
                   className={cn(
-                    'h-full',
+                    "h-full",
                     getColorClassName(
                       barColor as AvailableChartColorsKeys,
-                      'bg'
+                      "bg",
                     ),
-                    percentage === 0 && 'hidden'
+                    percentage === 0 && "hidden",
                   )}
                   style={{ width: `${percentage}%` }}
                 />
@@ -175,9 +173,9 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
           {marker !== undefined ? (
             <div
               className={cn(
-                'absolute w-2 -translate-x-1/2',
+                "absolute w-2 -translate-x-1/2",
                 marker.showAnimation &&
-                  'transform-gpu transition-all duration-300 ease-in-out'
+                  "transform-gpu transition-all duration-300 ease-in-out",
               )}
               style={{
                 left: `${markerPositionLeft}%`,
@@ -193,9 +191,9 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'relative mx-auto block h-4 w-1 rounded-full ring-2',
-                      'ring-white dark:ring-gray-950',
-                      markerBgColor
+                      "relative mx-auto block h-4 w-1 rounded-full ring-2",
+                      "ring-white dark:ring-gray-950",
+                      markerBgColor,
                     )}
                   >
                     <span className="absolute size-7 translate-x-[-45%] translate-y-[-15%]" />
@@ -204,9 +202,9 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
               ) : (
                 <div
                   className={cn(
-                    'mx-auto h-4 w-1 rounded-full ring-2',
-                    'ring-white dark:ring-gray-950',
-                    markerBgColor
+                    "mx-auto h-4 w-1 rounded-full ring-2",
+                    "ring-white dark:ring-gray-950",
+                    markerBgColor,
                   )}
                 />
               )}
@@ -215,9 +213,9 @@ const CategoryBar = React.forwardRef<HTMLDivElement, CategoryBarProps>(
         </div>
       </div>
     )
-  }
+  },
 )
 
-CategoryBar.displayName = 'CategoryBar'
+CategoryBar.displayName = "CategoryBar"
 
 export { CategoryBar, type CategoryBarProps }

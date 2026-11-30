@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react"
 
 type PageTemplateProps = {
   title: string
   description: string
   children?: ReactNode
-  contentLayout?: 'panel' | 'full-width'
+  contentLayout?: "panel" | "full-width"
 }
 
 export default function PageTemplate({
   title,
   description,
   children,
-  contentLayout = 'panel',
+  contentLayout = "panel",
 }: PageTemplateProps) {
   return (
     <>
@@ -36,12 +36,12 @@ export default function PageTemplate({
         id="exploration-container"
         aria-label={title}
         className={
-          contentLayout === 'panel'
-            ? 'flex min-h-96 flex-1 p-3 sm:min-h-128 sm:p-5'
-            : 'min-w-0 flex-1'
+          contentLayout === "panel"
+            ? "flex min-h-96 flex-1 p-3 sm:min-h-128 sm:p-5"
+            : "min-w-0 flex-1"
         }
       >
-        {contentLayout === 'panel' ? (
+        {contentLayout === "panel" ? (
           <div className="min-w-0 flex-1 rounded-xl border border-line bg-panel drafting-grid">
             {children}
           </div>

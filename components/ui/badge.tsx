@@ -1,44 +1,43 @@
 // Tremor Raw Badge [v0.0.0]
 
-import React from 'react'
-import { cn, tv, type VariantProps } from 'tailwind-variants'
+import React from "react"
+import { cn, tv, type VariantProps } from "tailwind-variants"
 
 const badgeVariants = tv({
   base: cn(
-    'inline-flex items-center gap-x-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset'
+    "inline-flex items-center gap-x-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset",
   ),
   variants: {
     variant: {
       default: [
-        'bg-blue-50 text-blue-900 ring-blue-500/30',
-        'dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30',
+        "bg-blue-50 text-blue-900 ring-blue-500/30",
+        "dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30",
       ],
       neutral: [
-        'bg-gray-50 text-gray-900 ring-gray-500/30',
-        'dark:bg-gray-400/10 dark:text-gray-400 dark:ring-gray-400/20',
+        "bg-gray-50 text-gray-900 ring-gray-500/30",
+        "dark:bg-gray-400/10 dark:text-gray-400 dark:ring-gray-400/20",
       ],
       success: [
-        'bg-emerald-50 text-emerald-900 ring-emerald-600/30',
-        'dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-emerald-400/20',
+        "bg-emerald-50 text-emerald-900 ring-emerald-600/30",
+        "dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-emerald-400/20",
       ],
       error: [
-        'bg-rose-50 text-rose-900 ring-rose-600/20',
-        'dark:bg-rose-400/10 dark:text-rose-500 dark:ring-rose-400/20',
+        "bg-rose-50 text-rose-900 ring-rose-600/20",
+        "dark:bg-rose-400/10 dark:text-rose-500 dark:ring-rose-400/20",
       ],
       warning: [
-        'bg-orange-50 text-orange-900 ring-orange-600/30',
-        'dark:bg-orange-400/10 dark:text-orange-500 dark:ring-orange-400/20',
+        "bg-orange-50 text-orange-900 ring-orange-600/30",
+        "dark:bg-orange-400/10 dark:text-orange-500 dark:ring-orange-400/20",
       ],
     },
   },
   defaultVariants: {
-    variant: 'default',
+    variant: "default",
   },
 })
 
 interface BadgeProps
-  extends
-    React.ComponentPropsWithoutRef<'span'>,
+  extends React.ComponentPropsWithoutRef<"span">,
     VariantProps<typeof badgeVariants> {}
 
 const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
@@ -47,13 +46,12 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       <span
         ref={forwardedRef}
         className={cn(badgeVariants({ variant }), className)}
-
         {...props}
       />
     )
-  }
+  },
 )
 
-Badge.displayName = 'Badge'
+Badge.displayName = "Badge"
 
-export { Badge, badgeVariants, type BadgeProps }
+export { Badge, type BadgeProps, badgeVariants }

@@ -31,17 +31,17 @@ The pace adjustment matters: faster-paced teams require more marginal points per
 
 For the first design pass, I recommend invented, clean inputs rather than attaching synthetic changes to LeBron. Label the entire example **“Illustrative inputs—not an observed player season.”**
 
-| Input | Value |
-|---|---:|
-| Estimated points produced | 1,200 points |
-| Estimated offensive possessions | 1,000 possessions |
-| League scoring rate | 1.10 points/possession |
-| League scoring average | 110 points/game |
-| Team pace / league pace | 100 / 100 |
+| Input                           |                  Value |
+| ------------------------------- | ---------------------: |
+| Estimated points produced       |           1,200 points |
+| Estimated offensive possessions |      1,000 possessions |
+| League scoring rate             | 1.10 points/possession |
+| League scoring average          |        110 points/game |
+| Team pace / league pace         |              100 / 100 |
 
 **1. Initial state: read the explanation**
 
-Opening question: *“How does offensive production become a share of wins?”*
+Opening question: _“How does offensive production become a share of wins?”_
 
 The centerpiece is a readable calculation strip:
 
@@ -67,11 +67,11 @@ Selecting **1,012 baseline points** opens an explanation directly beneath that s
 
 The panel contains three coordinated representations:
 
-| Representation | Display |
-|---|---|
-| Meaning | Baseline scoring rate × possessions |
-| Formula | \(0.92 \times L \times P\) |
-| Substitution | \(0.92 \times 1.10 \times 1{,}000 = 1{,}012\) points |
+| Representation | Display                                              |
+| -------------- | ---------------------------------------------------- |
+| Meaning        | Baseline scoring rate × possessions                  |
+| Formula        | \(0.92 \times L \times P\)                           |
+| Substitution   | \(0.92 \times 1.10 \times 1{,}000 = 1{,}012\) points |
 
 Then the reader advances to:
 
@@ -91,13 +91,13 @@ Prompt:
 
 Use a preset **Add 40 produced points**, followed by an optional numeric control.
 
-| Quantity | Original | Experiment | Change |
-|---|---:|---:|---:|
-| Points produced | 1,200 | 1,240 | +40 |
-| Baseline points | 1,012 | 1,012 | Held fixed |
-| Marginal offense | 188 | 228 | +40 |
-| Marginal points/win | 35.2 | 35.2 | Held fixed |
-| Offensive win shares | 5.34 | 6.48 | +1.14 |
+| Quantity             | Original | Experiment |     Change |
+| -------------------- | -------: | ---------: | ---------: |
+| Points produced      |    1,200 |      1,240 |        +40 |
+| Baseline points      |    1,012 |      1,012 | Held fixed |
+| Marginal offense     |      188 |        228 |        +40 |
+| Marginal points/win  |     35.2 |       35.2 | Held fixed |
+| Offensive win shares |     5.34 |       6.48 |      +1.14 |
 
 The changed path receives a brief highlight and persistent textual deltas. Unchanged quantities remain visible. Include **Reset example**.
 
@@ -132,13 +132,13 @@ Initially collapse defense into **“Explore the defensive contribution.”** Do
 
 Keep calculation dependencies separate from the author’s teaching sequence:
 
-| Concept | Proposed responsibility |
-|---|---|
-| `model` | Stable quantity IDs, dependencies, pure calculations, units |
-| `scenario` | Input values, provenance, season/context, precision |
-| `journey` | Authored steps, explanations, focused quantities, disclosures |
-| `experiment` | Allowed intervention, held-fixed quantities, comparison baseline |
-| `presentation` | Labels, formula rendering, number formatting, responsive layout |
+| Concept        | Proposed responsibility                                          |
+| -------------- | ---------------------------------------------------------------- |
+| `model`        | Stable quantity IDs, dependencies, pure calculations, units      |
+| `scenario`     | Input values, provenance, season/context, precision              |
+| `journey`      | Authored steps, explanations, focused quantities, disclosures    |
+| `experiment`   | Allowed intervention, held-fixed quantities, comparison baseline |
+| `presentation` | Labels, formula rendering, number formatting, responsive layout  |
 
 For example, the model computes the baseline before OWS, while the journey can introduce the final OWS result first. Expanding a panel changes the explanation state; it should not change the calculation.
 

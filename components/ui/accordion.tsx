@@ -1,13 +1,13 @@
-'use client'
+"use client"
 
 // Tremor Raw Accordion [v0.0.0]
 
-import { Accordion as AccordionPrimitives } from '@base-ui/react/accordion'
-import { CaretDownIcon } from '@phosphor-icons/react'
-import React from 'react'
+import { Accordion as AccordionPrimitives } from "@base-ui/react/accordion"
+import { CaretDownIcon } from "@phosphor-icons/react"
+import React from "react"
 
-import { cn } from 'tailwind-variants'
-import type { StyledProps } from './control-styles'
+import { cn } from "tailwind-variants"
+import type { StyledProps } from "./control-styles"
 
 const Accordion = AccordionPrimitives.Root
 
@@ -21,14 +21,14 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitives.Trigger
       className={cn(
         // base
-        'group flex flex-1 cursor-pointer items-center justify-between py-3 text-left text-sm font-medium leading-none',
+        "group flex flex-1 cursor-pointer items-center justify-between py-3 text-left text-sm font-medium leading-none",
         // text color
-        'text-ink',
+        "text-ink",
         // disabled
-        'data-disabled:cursor-default data-disabled:text-gray-400 dark:data-disabled:text-gray-600',
+        "data-disabled:cursor-default data-disabled:text-gray-400 dark:data-disabled:text-gray-600",
         //focus
-        'focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-        className
+        "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+        className,
       )}
       {...props}
       ref={forwardedRef}
@@ -37,11 +37,11 @@ const AccordionTrigger = React.forwardRef<
       <CaretDownIcon
         className={cn(
           // base
-          'size-5 shrink-0 transition-transform duration-150 group-data-panel-open:rotate-180',
+          "size-5 shrink-0 transition-transform duration-150 group-data-panel-open:rotate-180",
           // text color
-          'text-ink-placeholder',
+          "text-ink-placeholder",
           // disabled
-          'group-data-disabled:text-ink-disabled'
+          "group-data-disabled:text-ink-disabled",
         )}
         aria-hidden="true"
         focusable="false"
@@ -50,7 +50,7 @@ const AccordionTrigger = React.forwardRef<
   </AccordionPrimitives.Header>
 ))
 
-AccordionTrigger.displayName = 'AccordionTrigger'
+AccordionTrigger.displayName = "AccordionTrigger"
 
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitives.Panel>,
@@ -59,17 +59,17 @@ const AccordionContent = React.forwardRef<
   <AccordionPrimitives.Panel
     ref={forwardedRef}
     className={cn(
-      'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-150 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none'
+      "h-(--accordion-panel-height) overflow-hidden transition-[height] duration-150 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
     )}
     {...props}
   >
     <div
       className={cn(
         // base
-        'overflow-hidden pb-4 text-sm',
+        "overflow-hidden pb-4 text-sm",
         // text color
-        'text-ink-muted',
-        className
+        "text-ink-muted",
+        className,
       )}
     >
       {children}
@@ -77,7 +77,7 @@ const AccordionContent = React.forwardRef<
   </AccordionPrimitives.Panel>
 ))
 
-AccordionContent.displayName = 'AccordionContent'
+AccordionContent.displayName = "AccordionContent"
 
 const AccordionItem = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitives.Item>,
@@ -87,16 +87,15 @@ const AccordionItem = React.forwardRef<
     ref={forwardedRef}
     className={cn(
       // base
-      'overflow-hidden border-b first:mt-0',
+      "overflow-hidden border-b first:mt-0",
       // border color
-      'border-line',
-      className
+      "border-line",
+      className,
     )}
-
     {...props}
   />
 ))
 
-AccordionItem.displayName = 'AccordionItem'
+AccordionItem.displayName = "AccordionItem"
 
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger }

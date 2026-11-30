@@ -1,20 +1,19 @@
-'use client'
+"use client"
 
 // Tremor Raw Drawer [v0.0.0]
 
-import { Drawer as DrawerPrimitives } from '@base-ui/react/drawer'
-import { XIcon } from '@phosphor-icons/react'
-import * as React from 'react'
+import { Drawer as DrawerPrimitives } from "@base-ui/react/drawer"
+import { XIcon } from "@phosphor-icons/react"
+import * as React from "react"
 
-import { cn } from 'tailwind-variants'
-import { type StyledProps } from './control-styles'
-
-import { Button } from './button'
+import { cn } from "tailwind-variants"
+import { Button } from "./button"
+import { type StyledProps } from "./control-styles"
 
 const Drawer = (props: DrawerPrimitives.Root.Props) => {
   return <DrawerPrimitives.Root swipeDirection="right" {...props} />
 }
-Drawer.displayName = 'Drawer'
+Drawer.displayName = "Drawer"
 
 const DrawerTrigger = DrawerPrimitives.Trigger
 const DrawerClose = DrawerPrimitives.Close
@@ -29,14 +28,14 @@ const DrawerOverlay = React.forwardRef<
       {...props}
       ref={forwardedRef}
       className={cn(
-        'fixed inset-0 z-50 bg-black/50 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none',
-        className
+        "fixed inset-0 z-50 bg-black/50 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+        className,
       )}
     />
   )
 })
 
-DrawerOverlay.displayName = 'DrawerOverlay'
+DrawerOverlay.displayName = "DrawerOverlay"
 
 const DrawerContent = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitives.Popup>,
@@ -50,9 +49,9 @@ const DrawerContent = React.forwardRef<
           {...props}
           ref={forwardedRef}
           className={cn(
-            'pointer-events-auto flex h-full w-full flex-col overflow-y-auto rounded-md border border-line bg-surface-raised p-4 text-ink shadow-lg outline-none transition-[opacity,translate] data-ending-style:translate-x-full data-ending-style:opacity-0 data-starting-style:translate-x-full data-starting-style:opacity-0 data-swiping:transition-none motion-reduce:transition-none sm:max-w-lg sm:p-6',
-            'translate-x-(--drawer-swipe-movement-x)',
-            className
+            "pointer-events-auto flex h-full w-full flex-col overflow-y-auto rounded-md border border-line bg-surface-raised p-4 text-ink shadow-lg outline-none transition-[opacity,translate] data-ending-style:translate-x-full data-ending-style:opacity-0 data-starting-style:translate-x-full data-starting-style:opacity-0 data-swiping:transition-none motion-reduce:transition-none sm:max-w-lg sm:p-6",
+            "translate-x-(--drawer-swipe-movement-x)",
+            className,
           )}
         />
       </DrawerPrimitives.Viewport>
@@ -60,11 +59,11 @@ const DrawerContent = React.forwardRef<
   )
 })
 
-DrawerContent.displayName = 'DrawerContent'
+DrawerContent.displayName = "DrawerContent"
 
 const DrawerHeader = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<'div'>
+  React.ComponentPropsWithoutRef<"div">
 >(({ children, className, ...props }, ref) => {
   return (
     <div
@@ -72,7 +71,7 @@ const DrawerHeader = React.forwardRef<
       className="-mx-6 flex items-start justify-between gap-x-4 border-b border-gray-200 px-6 pb-4 dark:border-gray-900"
       {...props}
     >
-      <div className={cn('mt-1 flex flex-col gap-y-1', className)}>
+      <div className={cn("mt-1 flex flex-col gap-y-1", className)}>
         {children}
       </div>
       <DrawerPrimitives.Close
@@ -85,7 +84,7 @@ const DrawerHeader = React.forwardRef<
   )
 })
 
-DrawerHeader.displayName = 'Drawer.Header'
+DrawerHeader.displayName = "Drawer.Header"
 
 const DrawerTitle = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitives.Title>,
@@ -95,25 +94,25 @@ const DrawerTitle = React.forwardRef<
     ref={forwardedRef}
     className={cn(
       // base
-      'text-base font-semibold',
+      "text-base font-semibold",
       // text color
-      'text-ink',
-      className
+      "text-ink",
+      className,
     )}
     {...props}
   />
 ))
 
-DrawerTitle.displayName = 'DrawerTitle'
+DrawerTitle.displayName = "DrawerTitle"
 
 const DrawerBody = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<'div'>
+  React.ComponentPropsWithoutRef<"div">
 >(({ className, ...props }, ref) => {
-  return <div ref={ref} className={cn('flex-1 py-4', className)} {...props} />
+  return <div ref={ref} className={cn("flex-1 py-4", className)} {...props} />
 })
 
-DrawerBody.displayName = 'Drawer.Body'
+DrawerBody.displayName = "Drawer.Body"
 
 const DrawerDescription = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitives.Description>,
@@ -124,13 +123,13 @@ const DrawerDescription = React.forwardRef<
   return (
     <DrawerPrimitives.Description
       ref={forwardedRef}
-      className={cn('text-ink-muted', className)}
+      className={cn("text-ink-muted", className)}
       {...props}
     />
   )
 })
 
-DrawerDescription.displayName = 'DrawerDescription'
+DrawerDescription.displayName = "DrawerDescription"
 
 const DrawerFooter = ({
   className,
@@ -139,15 +138,15 @@ const DrawerFooter = ({
   return (
     <div
       className={cn(
-        'flex flex-col-reverse border-t border-gray-200 pt-4 sm:flex-row sm:justify-end sm:space-x-2 dark:border-gray-900',
-        className
+        "flex flex-col-reverse border-t border-gray-200 pt-4 sm:flex-row sm:justify-end sm:space-x-2 dark:border-gray-900",
+        className,
       )}
       {...props}
     />
   )
 }
 
-DrawerFooter.displayName = 'DrawerFooter'
+DrawerFooter.displayName = "DrawerFooter"
 
 export {
   Drawer,

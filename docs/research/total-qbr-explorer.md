@@ -22,13 +22,13 @@ Retain Playbook's narrative MDX and focused React widget architecture. Adapt Ana
 
 **Current ESPN NFL methodology was not verified.** Both September 2016 explainers and the current leaderboard returned bot-verification pages. The older 2011 interview is not used as evidence of current implementation. Accessible historical sources establish concepts, not an executable present-day formula.
 
-| Primary source | Verified historical evidence | Limit |
-| --- | --- | --- |
-| [Sharon Katz, ESPN methodology update syndicated by ABC, July 24, 2015](https://abcnews.com/Sports/total-qbr-updates-2015/story?id=32666963) | Changes involved expected interception returns, pressure/sack attribution, and expected yards after catch. It reports Philip Rivers's 2014 Week 12 game QBR revised from 28.9 to 66.2. | Historical revisions; neither a complete algorithm nor verified current values. |
-| [Brian Burke's first-person May 6, 2016 answer, republished by Sporting News](https://www.sportingnews.com/us/nfl/news/how-the-qbr-stat-works-according-to-its-architect/frn8vbp15x2a1vrs545b6ck4q) | Describes EP-based play value, credit allocation, reduced weight for largely decided games, a per-play rate, and a normalized 0–100 presentation. | Does not supply fitted models, complete formulas, or today's implementation. |
-| [ESPN Stats & Info terminology, August 31, 2017](https://espnpressroom.com/feature/heres-playbook-stats-info-explains-football-power-index-terminology/) | Describes EPA, division of credit, passing/rushing contributions, and opponent/game-situation adjustments. | College-football context; supports broad terminology, not the precise NFL procedure. |
-| [Bill Barnwell, ESPN article syndicated by ABC, January 20, 2017](https://abcnews.com/Sports/best-qb-final-nfl-history/story?id=44932740) | Explicitly discusses opponent-adjusted NFL Total QBR. | Establishes that adjustment existed, not its equation or place in the calculation. |
-| [Yurko, Ventura, Horowitz, nflWAR, July 12, 2018 version, §§1.1 and 1.2.3](https://arxiv.org/html/1802.00998) | Identifies proprietary ESPN EP details and obstacles to reproducing QBR; develops a separate reproducible framework. | Historical research assessment, not proof of every current availability claim. |
+| Primary source                                                                                                                                                                                      | Verified historical evidence                                                                                                                                                           | Limit                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Sharon Katz, ESPN methodology update syndicated by ABC, July 24, 2015](https://abcnews.com/Sports/total-qbr-updates-2015/story?id=32666963)                                                        | Changes involved expected interception returns, pressure/sack attribution, and expected yards after catch. It reports Philip Rivers's 2014 Week 12 game QBR revised from 28.9 to 66.2. | Historical revisions; neither a complete algorithm nor verified current values.      |
+| [Brian Burke's first-person May 6, 2016 answer, republished by Sporting News](https://www.sportingnews.com/us/nfl/news/how-the-qbr-stat-works-according-to-its-architect/frn8vbp15x2a1vrs545b6ck4q) | Describes EP-based play value, credit allocation, reduced weight for largely decided games, a per-play rate, and a normalized 0–100 presentation.                                      | Does not supply fitted models, complete formulas, or today's implementation.         |
+| [ESPN Stats & Info terminology, August 31, 2017](https://espnpressroom.com/feature/heres-playbook-stats-info-explains-football-power-index-terminology/)                                            | Describes EPA, division of credit, passing/rushing contributions, and opponent/game-situation adjustments.                                                                             | College-football context; supports broad terminology, not the precise NFL procedure. |
+| [Bill Barnwell, ESPN article syndicated by ABC, January 20, 2017](https://abcnews.com/Sports/best-qb-final-nfl-history/story?id=44932740)                                                           | Explicitly discusses opponent-adjusted NFL Total QBR.                                                                                                                                  | Establishes that adjustment existed, not its equation or place in the calculation.   |
+| [Yurko, Ventura, Horowitz, nflWAR, July 12, 2018 version, §§1.1 and 1.2.3](https://arxiv.org/html/1802.00998)                                                                                       | Identifies proprietary ESPN EP details and obstacles to reproducing QBR; develops a separate reproducible framework.                                                                   | Historical research assessment, not proof of every current availability claim.       |
 
 Blocked sources to revisit before publishing an explanation of current methodology:
 
@@ -40,16 +40,16 @@ An inaccessible page and a proprietary model are different limitations. Record e
 
 ## What the explorer can expose
 
-| Stage or quantity | Meaning and units | What can be shown honestly |
-| --- | --- | --- |
-| Play description | Down, yards to go, field position, clock, score; air yards and YAC in yards | Hypothetical inputs now; sourced play facts later. Charted descriptions require their own provenance. |
-| Expected points before/after | Model estimates in expected points, not points already scored | Assumed teaching values, or outputs from an identified reproducible model. ESPN estimates are unavailable for this example. |
-| Team EPA | Change in expected points, with scoring/possession accounting as applicable | Exact arithmetic from supplied inputs. The example deliberately avoids scoring and possession changes. |
-| Quarterback attribution | How much value is assigned to the passer rather than teammates | Explain the purpose and historically documented factors; no official numerical split. |
-| Game-context weighting | How context affects inclusion/weight | Explain the historical concept; do not invent a weight or precise cutoff. |
-| Aggregation and normalization | Multiple plays summarized as a rate and presented on a rating scale | Explain conceptually; do not average invented play QBRs or invent the mapping. |
-| Opponent adjustment | Accounting for defenses faced | Show as a documented conceptual consideration. Exact equation and ordering remain unverified. |
-| Published Total QBR | ESPN's rating for an identified game/period | A sourced, dated report can be displayed even when the computation is unavailable. Never wire it as an output of the toy scenario. |
+| Stage or quantity             | Meaning and units                                                           | What can be shown honestly                                                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Play description              | Down, yards to go, field position, clock, score; air yards and YAC in yards | Hypothetical inputs now; sourced play facts later. Charted descriptions require their own provenance.                              |
+| Expected points before/after  | Model estimates in expected points, not points already scored               | Assumed teaching values, or outputs from an identified reproducible model. ESPN estimates are unavailable for this example.        |
+| Team EPA                      | Change in expected points, with scoring/possession accounting as applicable | Exact arithmetic from supplied inputs. The example deliberately avoids scoring and possession changes.                             |
+| Quarterback attribution       | How much value is assigned to the passer rather than teammates              | Explain the purpose and historically documented factors; no official numerical split.                                              |
+| Game-context weighting        | How context affects inclusion/weight                                        | Explain the historical concept; do not invent a weight or precise cutoff.                                                          |
+| Aggregation and normalization | Multiple plays summarized as a rate and presented on a rating scale         | Explain conceptually; do not average invented play QBRs or invent the mapping.                                                     |
+| Opponent adjustment           | Accounting for defenses faced                                               | Show as a documented conceptual consideration. Exact equation and ordering remain unverified.                                      |
+| Published Total QBR           | ESPN's rating for an identified game/period                                 | A sourced, dated report can be displayed even when the computation is unavailable. Never wire it as an output of the toy scenario. |
 
 These are teaching topics, not a verified sequence of ESPN implementation operations. Total QBR is distinct from NFL passer rating; do not import passer-rating equations or its 158.3 scale. Do not describe QBR as completion percentage, percentile rank, or a direct prediction of this game's win probability.
 
@@ -86,18 +86,18 @@ The conceptual tour continues below this numeric chain. It should not visually i
 
 These are design pressures from the example, not accepted requirements or a proposed generic runtime.
 
-| Concern | Candidate representation | Reason |
-| --- | --- | --- |
-| Quantity identity | Stable ID, name, unit, scope (`play`, `game`, `season`) | Prevents silently treating team EPA as player credit or a game rating. |
-| Evidence origin | `assumed`, `reported`, `derived`, with input lineage | A computed value can inherit illustrative assumptions. |
-| Model identity | Provider, model/version, applicable period, assumptions | Same unit does not make estimates from different models interchangeable. |
-| Availability | Present, model unavailable, data unavailable, source inaccessible, out of scope | These are distinct from zero, pending, and execution failure. |
-| Source | URL, author/publisher, publication/revision date, retrieval date, precise claim locator | Supports both claim-level provenance and historical revisions. |
-| Scenario identity | Baseline, authored alternative, reader-modified assumptions, historical record | Prevents accidental mixing of the toy play and a published game rating. |
-| Executable dependencies | Explicit inputs for locally computable operations | The subtraction consumes the EP pair. Opaque stages do not get fake evaluators. |
-| Conceptual relationships | Separately labelled explanatory connections | A relationship can be known without an executable function or verified operation order. |
-| Teaching sequence | Ordered references to quantities/stages, explanation, reveal state | An author may introduce a published endpoint before walking backward through its meaning. |
-| Comparison | Previous/current/delta, changed-input cause, applicability | Communicates substantive changes and stopped propagation. |
+| Concern                  | Candidate representation                                                                | Reason                                                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Quantity identity        | Stable ID, name, unit, scope (`play`, `game`, `season`)                                 | Prevents silently treating team EPA as player credit or a game rating.                    |
+| Evidence origin          | `assumed`, `reported`, `derived`, with input lineage                                    | A computed value can inherit illustrative assumptions.                                    |
+| Model identity           | Provider, model/version, applicable period, assumptions                                 | Same unit does not make estimates from different models interchangeable.                  |
+| Availability             | Present, model unavailable, data unavailable, source inaccessible, out of scope         | These are distinct from zero, pending, and execution failure.                             |
+| Source                   | URL, author/publisher, publication/revision date, retrieval date, precise claim locator | Supports both claim-level provenance and historical revisions.                            |
+| Scenario identity        | Baseline, authored alternative, reader-modified assumptions, historical record          | Prevents accidental mixing of the toy play and a published game rating.                   |
+| Executable dependencies  | Explicit inputs for locally computable operations                                       | The subtraction consumes the EP pair. Opaque stages do not get fake evaluators.           |
+| Conceptual relationships | Separately labelled explanatory connections                                             | A relationship can be known without an executable function or verified operation order.   |
+| Teaching sequence        | Ordered references to quantities/stages, explanation, reveal state                      | An author may introduce a published endpoint before walking backward through its meaning. |
+| Comparison               | Previous/current/delta, changed-input cause, applicability                              | Communicates substantive changes and stopped propagation.                                 |
 
 Avoid a single enum of `calculated | reported | illustrative | unavailable`: those categories overlap. The +0.8 value is derived, illustrative through lineage, available, play-level, and measured in expected points. A published historical QBR is reported and available even if its parent models cannot be executed.
 

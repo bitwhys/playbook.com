@@ -1,10 +1,10 @@
 // Tremor Raw Divider [v0.0.0]
 
-import React from 'react'
+import React from "react"
 
-import { cn } from 'tailwind-variants'
+import { cn } from "tailwind-variants"
 
-type DividerProps = React.ComponentPropsWithoutRef<'div'>
+type DividerProps = React.ComponentPropsWithoutRef<"div">
 
 const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
   ({ className, children, ...props }, forwardedRef) => (
@@ -12,12 +12,11 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
       ref={forwardedRef}
       className={cn(
         // base
-        'mx-auto my-6 flex w-full items-center justify-between gap-3 text-sm',
+        "mx-auto my-6 flex w-full items-center justify-between gap-3 text-sm",
         // text color
-        'text-ink-muted',
-        className
+        "text-ink-muted",
+        className,
       )}
-
       {...props}
     >
       {children ? (
@@ -25,18 +24,18 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
           <div
             className={cn(
               // base
-              'h-px w-full',
+              "h-px w-full",
               // background color
-              'bg-surface-sunken'
+              "bg-surface-sunken",
             )}
           />
           <div className="whitespace-nowrap text-inherit">{children}</div>
           <div
             className={cn(
               // base
-              'h-px w-full',
+              "h-px w-full",
               // background color
-              'bg-surface-sunken'
+              "bg-surface-sunken",
             )}
           />
         </>
@@ -44,16 +43,16 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
         <div
           className={cn(
             // base
-            'h-px w-full',
+            "h-px w-full",
             // backround color
-            'bg-surface-sunken'
+            "bg-surface-sunken",
           )}
         />
       )}
     </div>
-  )
+  ),
 )
 
-Divider.displayName = 'Divider'
+Divider.displayName = "Divider"
 
 export { Divider }

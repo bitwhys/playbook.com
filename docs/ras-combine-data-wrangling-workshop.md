@@ -12,13 +12,13 @@ By the end, you should be able to explain who matched, why you trust each match,
 
 Make a practice folder and put copies of each input in a `raw` subfolder. Keep those copies as downloaded. Record the download date and URL in your notes. If you refresh a file later, save it as a new snapshot so you can compare the two.
 
-| Input | What to look for | Where to get it |
-| --- | --- | --- |
-| RAS export | `Player`, `Year`, `College`, `Pos`, `RAS`, `Rd`, `Pick`, and workout columns | Your `ras-main-table.csv` |
-| nflverse draft picks | Draft `season`, overall `pick`, player name, PFR ID, and GSIS ID | [Download draft picks CSV](https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv) · [Data dictionary](https://nflreadr.nflverse.com/articles/dictionary_draft_picks.html) |
-| nflverse combine | Combine `season`, `pfr_id`, `cfb_id`, and measurements from Pro Football Reference | [Download combine CSV](https://github.com/nflverse/nflverse-data/releases/download/combine/combine.csv) · [Data dictionary](https://nflreadr.nflverse.com/articles/dictionary_combine.html) |
-| nflverse player registry, optional | `pfr_id` and `gsis_id` for looking up additional IDs | [Players release](https://github.com/nflverse/nflverse-data/releases/tag/players) · [Registry documentation](https://nflreadr.nflverse.com/reference/load_players.html) |
-| Combine and pro-day dataset, optional | Separate official and combined files, with measurements beyond the nflverse combine schema | [Project and datasets](https://github.com/array-carpenter/nfl-draft-data) · [Column descriptions](https://github.com/array-carpenter/nfl-draft-data/blob/master/docs/SCHEMAS.md) |
+| Input                                 | What to look for                                                                           | Where to get it                                                                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RAS export                            | `Player`, `Year`, `College`, `Pos`, `RAS`, `Rd`, `Pick`, and workout columns               | Your `ras-main-table.csv`                                                                                                                                                                                   |
+| nflverse draft picks                  | Draft `season`, overall `pick`, player name, PFR ID, and GSIS ID                           | [Download draft picks CSV](https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv) · [Data dictionary](https://nflreadr.nflverse.com/articles/dictionary_draft_picks.html) |
+| nflverse combine                      | Combine `season`, `pfr_id`, `cfb_id`, and measurements from Pro Football Reference         | [Download combine CSV](https://github.com/nflverse/nflverse-data/releases/download/combine/combine.csv) · [Data dictionary](https://nflreadr.nflverse.com/articles/dictionary_combine.html)                 |
+| nflverse player registry, optional    | `pfr_id` and `gsis_id` for looking up additional IDs                                       | [Players release](https://github.com/nflverse/nflverse-data/releases/tag/players) · [Registry documentation](https://nflreadr.nflverse.com/reference/load_players.html)                                     |
+| Combine and pro-day dataset, optional | Separate official and combined files, with measurements beyond the nflverse combine schema | [Project and datasets](https://github.com/array-carpenter/nfl-draft-data) · [Column descriptions](https://github.com/array-carpenter/nfl-draft-data/blob/master/docs/SCHEMAS.md)                            |
 
 **Exercise.** Compare MockDraftable to nflverse. For each, try to identify the original source, the code that collects or serves the data, a downloadable snapshot, and any published reuse terms. Record which of those you can verify. Decide which source you can rebuild from next month.
 
@@ -62,7 +62,7 @@ The supplied snapshot has 3,990 rows spanning 1987–2026. Every `Pos` is `LB, D
 
 </details>
 
-> **Why this matters.** The *grain* of a table is what one row represents. Use one output row per input RAS row for the workshop. That choice gives you an easy check after each join and leaves room to add other positions in a later export, even if the same player appears more than once. Give every input row an ID within its snapshot so you can count and trace it. A row number works within a frozen snapshot. A source player key or a reviewed crosswalk is more useful across refreshes.
+> **Why this matters.** The _grain_ of a table is what one row represents. Use one output row per input RAS row for the workshop. That choice gives you an easy check after each join and leaves room to add other positions in a later export, even if the same player appears more than once. Give every input row an ID within its snapshot so you can count and trace it. A row number works within a frozen snapshot. A source player key or a reviewed crosswalk is more useful across refreshes.
 
 **Checkpoint.** Write down the grain of your output, a tested candidate key for drafted RAS records, and one reason that key cannot cover the whole file.
 
@@ -103,7 +103,7 @@ It returns three rows. Pick `12` appears twice, once for each candidate. Pick `1
 
 ### 4. Match the remaining names and build a crosswalk
 
-A *crosswalk* records links between identifiers used by different sources. For this exercise, it also records how you decided to link a row.
+A _crosswalk_ records links between identifiers used by different sources. For this exercise, it also records how you decided to link a row.
 
 **Exercise.** For rows still unresolved, look for a combine candidate with the same year, normalized full name, and normalized school. Normalize into new columns and leave original values visible. Try trimming whitespace, case-folding, and standardizing punctuation before adding any aliases. Count the candidates for each row. Accept a unique, plausible result. If an existing accepted ID conflicts, keep the row for review. Save the method and source for accepted matches and a short reason for unresolved ones.
 
@@ -159,14 +159,14 @@ Inspect the duplicated ID-and-season keys from the profiling exercise. If the ro
 
 The supplied export has 695 rows before 2000, the start of nflverse combine coverage. The preparation run attached 880 combine rows using a same-year PFR ID or a unique same-year name-and-school match, of which 835 had at least one of the six documented drills. Use these as orientation for the conservative baseline. Work through a few unmatched players before assuming a low rate means your code is broken. [nflverse combine documentation](https://nflreadr.nflverse.com/reference/load_combine.html)
 
-| Check | How to tell if it passes |
-| --- | --- |
-| Every RAS row is represented | Output row count equals input row count, and every snapshot row ID appears once. |
-| Missing IDs stay missing | Rows with blank join keys never gain a match merely because the other side is blank. |
-| Accepted matches make sense | Spot-check a few from each matching method, including a common name and a changed school. |
-| Failures are diagnosable | A review row includes the reason and the evidence needed to revisit it. |
-| Workout coverage is measured directly | Rows with an attached record and rows with a populated drill are counted independently. |
-| The work can be rerun | The same frozen inputs and review decisions yield the same counts and records. |
+| Check                                 | How to tell if it passes                                                                  |
+| ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Every RAS row is represented          | Output row count equals input row count, and every snapshot row ID appears once.          |
+| Missing IDs stay missing              | Rows with blank join keys never gain a match merely because the other side is blank.      |
+| Accepted matches make sense           | Spot-check a few from each matching method, including a common name and a changed school. |
+| Failures are diagnosable              | A review row includes the reason and the evidence needed to revisit it.                   |
+| Workout coverage is measured directly | Rows with an attached record and rows with a populated drill are counted independently.   |
+| The work can be rerun                 | The same frozen inputs and review decisions yield the same counts and records.            |
 
 <details>
 <summary>Hint · Diagnose a surprising count</summary>

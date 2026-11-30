@@ -1,18 +1,18 @@
-import Image from 'next/image'
-import { ExplorationPreview } from '@/components/exploration-preview'
 import {
   BasketballIcon,
+  ChartScatterIcon,
   FootballIcon,
   FunctionIcon,
-  ChartScatterIcon,
-} from '@phosphor-icons/react/ssr'
-import PageTemplate from '@/components/page-template'
-import { ExplorationGrid } from '@/components/exploration-grid'
+} from "@phosphor-icons/react/ssr"
+import Image from "next/image"
+import { ExplorationGrid } from "@/components/exploration-grid"
+import { ExplorationPreview } from "@/components/exploration-preview"
+import PageTemplate from "@/components/page-template"
 import {
+  type ExplorationCategory,
   explorationCategories,
   explorations,
-  type ExplorationCategory,
-} from '@/lib/explorations'
+} from "@/lib/explorations"
 
 const categoryIcons = {
   nba: BasketballIcon,
@@ -41,19 +41,19 @@ export function ExplorationIndex({
   const heading = category
     ? explorationCategories[category]
     : {
-        title: 'Explorations',
+        title: "Explorations",
         description:
-          'Thoughtful analysis, with room to test ideas for yourself.',
+          "Thoughtful analysis, with room to test ideas for yourself.",
       }
 
   const items = category
     ? explorations
-        .filter((entry) => entry.category === category)
-        .map((entry) => ({
+        .filter(entry => entry.category === category)
+        .map(entry => ({
           href: `/explorations/${entry.category}/${entry.slug}`,
           title: entry.title,
           description: entry.description,
-          linkLabel: entry.sample ? 'View sample' : 'Read exploration',
+          linkLabel: entry.sample ? "View sample" : "Read exploration",
           preview: entry.sample ? (
             <ExplorationPreview variant={entry.sample} />
           ) : entry.preview ? (
@@ -69,12 +69,12 @@ export function ExplorationIndex({
           ),
         }))
     : (Object.keys(explorationCategories) as ExplorationCategory[]).map(
-        (key) => ({
+        key => ({
           href: `/explorations/${key}`,
           ...explorationCategories[key],
           linkLabel: `Browse ${explorationCategories[key].title}`,
           preview: <CategoryPreview category={key} />,
-        })
+        }),
       )
 
   return (
@@ -86,7 +86,7 @@ export function ExplorationIndex({
           <div className="max-w-md border border-line bg-surface-raised p-8 text-center">
             <h2 className="font-display text-2xl">No explorations yet</h2>
             <p className="mt-3 text-base leading-relaxed text-gray-11">
-              New {heading.title === 'General' ? 'general' : heading.title}{' '}
+              New {heading.title === "General" ? "general" : heading.title}{" "}
               explorations will appear here as they’re published.
             </p>
           </div>

@@ -1,21 +1,21 @@
+import type { Metadata } from "next"
 import {
-  SampleExploration,
   getSampleExploration,
-} from '@/components/sample-exploration'
-import { explorations } from '@/lib/explorations'
-import type { Metadata } from 'next'
+  SampleExploration,
+} from "@/components/sample-exploration"
+import { explorations } from "@/lib/explorations"
 
 type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
   return explorations
-    .filter((entry) => entry.category === 'nba' && entry.slug !== 'win-shares')
-    .map((entry) => ({ slug: entry.slug }))
+    .filter(entry => entry.category === "nba" && entry.slug !== "win-shares")
+    .map(entry => ({ slug: entry.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  return { title: getSampleExploration('nba', slug).title }
+  return { title: getSampleExploration("nba", slug).title }
 }
 
 export default async function Page({ params }: Props) {

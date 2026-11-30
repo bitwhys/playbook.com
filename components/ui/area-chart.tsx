@@ -1,12 +1,15 @@
 // Tremor Raw AreaChart [v0.3.0]
 
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 import {
+  type ActiveDotProps,
   Area,
+  type AxisDomain,
   CartesianGrid,
   Dot,
+  type DotItemDotProps,
   Label,
   Line,
   AreaChart as RechartsAreaChart,
@@ -15,30 +18,26 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-  type AxisDomain,
-  type ActiveDotProps,
-  type DotItemDotProps,
-} from 'recharts'
-
+} from "recharts"
+import { cn } from "tailwind-variants"
 import {
   AvailableChartColors,
   type AvailableChartColorsKeys,
-  isChartDatum,
   type ChartDatum,
   constructCategoryColors,
   getColorClassName,
-  getYAxisDomain,
   getEndpointTicks,
+  getYAxisDomain,
   hasOnlyOneValueForKey,
-} from '@/lib/chart-utils'
-import { cn } from 'tailwind-variants'
-import { ChartLegend } from './chart-legend'
+  isChartDatum,
+} from "@/lib/chart-utils"
+import { ChartLegend } from "./chart-legend"
 import {
   ChartTooltip,
-  normalizeChartTooltip,
   ChartTooltipObserver,
+  normalizeChartTooltip,
   type TooltipProps,
-} from './chart-tooltip'
+} from "./chart-tooltip"
 
 //#region Legend
 
@@ -48,7 +47,7 @@ interface ActiveDot {
 }
 
 type BaseEventProps = {
-  eventType: 'dot' | 'category'
+  eventType: "dot" | "category"
   categoryClicked: string
   [key: string]: unknown
 }
@@ -66,7 +65,7 @@ interface AreaChartProps extends React.HTMLAttributes<HTMLDivElement> {
   showYAxis?: boolean
   showGridLines?: boolean
   yAxisWidth?: number
-  intervalType?: 'preserveStartEnd' | 'equidistantPreserveStart'
+  intervalType?: "preserveStartEnd" | "equidistantPreserveStart"
   showTooltip?: boolean
   showLegend?: boolean
   autoMinValue?: boolean
@@ -79,9 +78,9 @@ interface AreaChartProps extends React.HTMLAttributes<HTMLDivElement> {
   connectNulls?: boolean
   xAxisLabel?: string
   yAxisLabel?: string
-  type?: 'default' | 'stacked' | 'percent'
-  legendPosition?: 'left' | 'center' | 'right'
-  fill?: 'gradient' | 'solid' | 'none'
+  type?: "default" | "stacked" | "percent"
+  legendPosition?: "left" | "center" | "right"
+  fill?: "gradient" | "solid" | "none"
   tooltipCallback?: (tooltipCallbackContent: TooltipProps) => void
   customTooltip?: React.ComponentType<TooltipProps>
 }
@@ -99,7 +98,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
       showYAxis = true,
       showGridLines = true,
       yAxisWidth = 56,
-      intervalType = 'equidistantPreserveStart',
+      intervalType = "equidistantPreserveStart",
       showTooltip = true,
       showLegend = true,
       autoMinValue = false,
@@ -113,9 +112,9 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
       tickGap = 5,
       xAxisLabel,
       yAxisLabel,
-      type = 'default',
-      legendPosition = 'right',
-      fill = 'gradient',
+      type = "default",
+      legendPosition = "right",
+      fill = "gradient",
       tooltipCallback,
       customTooltip,
       ...other
@@ -125,16 +124,16 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
       (!showXAxis && !showYAxis) || (startEndOnly && !showYAxis) ? 0 : 20
     const [legendHeight, setLegendHeight] = React.useState(60)
     const [activeDot, setActiveDot] = React.useState<ActiveDot | undefined>(
-      undefined
+      undefined,
     )
     const [activeLegend, setActiveLegend] = React.useState<string | undefined>(
-      undefined
+      undefined,
     )
     const categoryColors = constructCategoryColors(categories, colors)
 
     const yAxisDomain = getYAxisDomain(autoMinValue, minValue, maxValue)
     const hasOnValueChange = !!onValueChange
-    const stacked = type === 'stacked' || type === 'percent'
+    const stacked = type === "stacked" || type === "percent"
     const areaId = React.useId()
 
     const getFillContent = ({
@@ -143,7 +142,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
       activeLegend,
       category,
     }: {
-      fillType: AreaChartProps['fill']
+      fillType: AreaChartProps["fill"]
       activeDot: ActiveDot | undefined
       activeLegend: string | undefined
       category: string
@@ -152,9 +151,9 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
         activeDot || (activeLegend && activeLegend !== category) ? 0.1 : 0.3
 
       switch (fillType) {
-        case 'none':
+        case "none":
           return <stop stopColor="currentColor" stopOpacity={0} />
-        case 'gradient':
+        case "gradient":
           return (
             <>
               <stop
@@ -165,7 +164,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               <stop offset="95%" stopColor="currentColor" stopOpacity={0} />
             </>
           )
-        case 'solid':
+        case "solid":
         default:
           return <stop stopColor="currentColor" stopOpacity={stopOpacity} />
       }
@@ -178,7 +177,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
     function onDotClick(
       { index, payload }: ActiveDotProps,
       category: string,
-      event: React.MouseEvent
+      event: React.MouseEvent,
     ) {
       event.stopPropagation()
 
@@ -200,7 +199,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
         })
         onValueChange?.({
           ...(isChartDatum(payload) ? payload : {}),
-          eventType: 'dot',
+          eventType: "dot",
           categoryClicked: category,
         })
       }
@@ -219,7 +218,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
       } else {
         setActiveLegend(dataKey)
         onValueChange?.({
-          eventType: 'category',
+          eventType: "category",
           categoryClicked: dataKey,
         })
       }
@@ -227,12 +226,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
     }
 
     return (
-      <div
-        ref={ref}
-        className={cn('h-80 w-full', className)}
-
-        {...other}
-      >
+      <div ref={ref} className={cn("h-80 w-full", className)} {...other}>
         <ResponsiveContainer>
           <RechartsAreaChart
             data={data}
@@ -251,11 +245,11 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               right: yAxisLabel ? 5 : undefined,
               top: 5,
             }}
-            stackOffset={type === 'percent' ? 'expand' : undefined}
+            stackOffset={type === "percent" ? "expand" : undefined}
           >
             {showGridLines ? (
               <CartesianGrid
-                className={cn('stroke-gray-200 stroke-1 dark:stroke-gray-800')}
+                className={cn("stroke-gray-200 stroke-1 dark:stroke-gray-800")}
                 horizontal={true}
                 vertical={false}
               />
@@ -264,16 +258,16 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               padding={{ left: paddingValue, right: paddingValue }}
               hide={!showXAxis}
               dataKey={index}
-              interval={startEndOnly ? 'preserveStartEnd' : intervalType}
-              tick={{ transform: 'translate(0, 6)' }}
+              interval={startEndOnly ? "preserveStartEnd" : intervalType}
+              tick={{ transform: "translate(0, 6)" }}
               ticks={startEndOnly ? getEndpointTicks(data, index) : undefined}
               fill=""
               stroke=""
               className={cn(
                 // base
-                'text-xs',
+                "text-xs",
                 // text fill
-                'fill-ink-muted'
+                "fill-ink-muted",
               )}
               tickLine={false}
               axisLine={false}
@@ -296,24 +290,24 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               tickLine={false}
               type="number"
               domain={yAxisDomain as AxisDomain}
-              tick={{ transform: 'translate(-3, 0)' }}
+              tick={{ transform: "translate(-3, 0)" }}
               fill=""
               stroke=""
               className={cn(
                 // base
-                'text-xs',
+                "text-xs",
                 // text fill
-                'fill-ink-muted'
+                "fill-ink-muted",
               )}
               tickFormatter={
-                type === 'percent' ? valueToPercent : valueFormatter
+                type === "percent" ? valueToPercent : valueFormatter
               }
               allowDecimals={allowDecimals}
             >
               {yAxisLabel && (
                 <Label
                   position="insideLeft"
-                  style={{ textAnchor: 'middle' }}
+                  style={{ textAnchor: "middle" }}
                   angle={-90}
                   offset={-15}
                   className="fill-ink text-sm font-medium"
@@ -323,17 +317,17 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               )}
             </YAxis>
             <Tooltip
-              wrapperStyle={{ outline: 'none' }}
+              wrapperStyle={{ outline: "none" }}
               isAnimationActive={true}
               animationDuration={100}
-              cursor={{ stroke: 'var(--color-line-strong)', strokeWidth: 1 }}
+              cursor={{ stroke: "var(--color-line-strong)", strokeWidth: 1 }}
               offset={20}
               position={{ y: 0 }}
-              content={(props) => {
+              content={props => {
                 const tooltip = normalizeChartTooltip(
                   props,
                   index,
-                  categoryColors
+                  categoryColors,
                 )
 
                 return (
@@ -384,7 +378,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                   <defs>
                     <linearGradient
                       className={cn(
-                        getColorClassName(categoryColors.get(category), 'text')
+                        getColorClassName(categoryColors.get(category), "text"),
                       )}
                       id={categoryId}
                       x1="0"
@@ -402,7 +396,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                   </defs>
                   <Area
                     className={cn(
-                      getColorClassName(categoryColors.get(category), 'stroke')
+                      getColorClassName(categoryColors.get(category), "stroke"),
                     )}
                     strokeOpacity={
                       activeDot || (activeLegend && activeLegend !== category)
@@ -421,12 +415,12 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                       return (
                         <Dot
                           className={cn(
-                            'stroke-surface-raised',
-                            onValueChange ? 'cursor-pointer' : '',
+                            "stroke-surface-raised",
+                            onValueChange ? "cursor-pointer" : "",
                             getColorClassName(
                               categoryColors.get(category),
-                              'fill'
-                            )
+                              "fill",
+                            ),
                           )}
                           cx={cxCoord}
                           cy={cyCoord}
@@ -475,12 +469,12 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                             strokeLinejoin={strokeLinejoin}
                             strokeWidth={strokeWidth}
                             className={cn(
-                              'stroke-surface-raised',
-                              onValueChange ? 'cursor-pointer' : '',
+                              "stroke-surface-raised",
+                              onValueChange ? "cursor-pointer" : "",
                               getColorClassName(
                                 categoryColors.get(category),
-                                'fill'
-                              )
+                                "fill",
+                              ),
                             )}
                           />
                         )
@@ -496,7 +490,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                     strokeLinecap="round"
                     isAnimationActive={false}
                     connectNulls={connectNulls}
-                    stackId={stacked ? 'stack' : undefined}
+                    stackId={stacked ? "stack" : undefined}
                     fill={`url(#${categoryId})`}
                   />
                 </React.Fragment>
@@ -504,9 +498,9 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
             })}
             {/* hidden lines to increase clickable target area */}
             {onValueChange
-              ? categories.map((category) => (
+              ? categories.map(category => (
                   <Line
-                    className={cn('cursor-pointer')}
+                    className={cn("cursor-pointer")}
                     strokeOpacity={0}
                     key={`target-${category}`}
                     name={category}
@@ -529,14 +523,14 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
         </ResponsiveContainer>
       </div>
     )
-  }
+  },
 )
 
-AreaChart.displayName = 'AreaChart'
+AreaChart.displayName = "AreaChart"
 
 export {
   AreaChart,
   type AreaChartEventProps,
-  type TooltipProps,
   type AreaChartProps,
+  type TooltipProps,
 }

@@ -9,7 +9,7 @@ export const scenario = {
 } as const
 
 // Basketball-Reference's modern NBA method (1977–78 onward).
-export const methodology = 'https://www.basketball-reference.com/about/ws.html'
+export const methodology = "https://www.basketball-reference.com/about/ws.html"
 export const constants = {
   offensiveBaseline: 0.92,
   pointsPerWin: 0.32,
@@ -24,15 +24,13 @@ export function calculateOffense(input: {
   leaguePace: number
 }) {
   if (
-    Object.values(input).some(
-      (value) => !Number.isFinite(value) || value < 0
-    ) ||
+    Object.values(input).some(value => !Number.isFinite(value) || value < 0) ||
     input.leaguePace === 0 ||
     input.teamPace === 0 ||
     input.leaguePointsPerGame === 0
   ) {
     throw new RangeError(
-      'Use finite nonnegative inputs and positive pace and league points per game.'
+      "Use finite nonnegative inputs and positive pace and league points per game.",
     )
   }
   const baseline =

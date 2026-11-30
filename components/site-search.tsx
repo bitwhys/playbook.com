@@ -1,8 +1,8 @@
-'use client'
+"use client"
 
-import { useEffect, useState } from 'react'
-import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
-import { Button } from '@/components/ui/button'
+import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react"
+import { useEffect, useState } from "react"
+import { Button } from "@/components/ui/button"
 import {
   Command,
   CommandDialog,
@@ -13,7 +13,7 @@ import {
   CommandInput,
   CommandList,
   CommandPanel,
-} from '@/components/ui/command'
+} from "@/components/ui/command"
 
 export function SiteSearch() {
   const [open, setOpen] = useState(false)
@@ -21,7 +21,7 @@ export function SiteSearch() {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (
-        event.key.toLowerCase() === 'k' &&
+        event.key.toLowerCase() === "k" &&
         (event.metaKey || event.ctrlKey) &&
         !event.altKey &&
         !event.shiftKey &&
@@ -29,12 +29,12 @@ export function SiteSearch() {
         !event.isComposing
       ) {
         event.preventDefault()
-        setOpen((current) => !current)
+        setOpen(current => !current)
       }
     }
 
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
   }, [])
 
   return (

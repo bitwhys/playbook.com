@@ -1,9 +1,9 @@
-import Link from 'next/link'
-import { GithubLogoIcon } from '@phosphor-icons/react/ssr'
-import { ThemeToggle } from './theme-toggle'
-import { SiteSearch } from './site-search'
-import { SiteNavigation } from './site-navigation'
-import { Button } from './ui/button'
+import { GithubLogoIcon } from "@phosphor-icons/react/ssr"
+import Link from "next/link"
+import { SiteNavigation } from "./site-navigation"
+import { SiteSearch } from "./site-search"
+import { ThemeToggle } from "./theme-toggle"
+import { Button } from "./ui/button"
 
 export const Header = () => {
   return (

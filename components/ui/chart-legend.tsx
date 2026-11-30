@@ -1,22 +1,22 @@
-'use client'
+"use client"
 
 // Adapted from the Tremor AreaChart and BarChart legends.
-import { CaretLeftIcon, CaretRightIcon, XIcon } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
-import type { LegendPayload } from 'recharts'
+import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react"
+import { useEffect, useRef, useState } from "react"
+import type { LegendPayload } from "recharts"
+import { cn } from "tailwind-variants"
 import {
-  getColorClassName,
   type AvailableChartColorsKeys,
-} from '@/lib/chart-utils'
-import { cn } from 'tailwind-variants'
-import { focusRing } from './control-styles'
+  getColorClassName,
+} from "@/lib/chart-utils"
+import { focusRing } from "./control-styles"
 
 type ChartLegendProps = {
   activeLegend?: string
   categoryColors: ReadonlyMap<string, AvailableChartColorsKeys>
   enableLegendSlider: boolean
-  legendPosition: 'left' | 'center' | 'right'
-  marker: 'line' | 'square'
+  legendPosition: "left" | "center" | "right"
+  marker: "line" | "square"
   onSelectCategory?: (category: string) => void
   payload?: readonly LegendPayload[]
   setLegendHeight: (height: number) => void
@@ -45,8 +45,8 @@ export function ChartLegend({
   const categories = [
     ...new Set(
       (payload ?? []).flatMap(({ value, type }) =>
-        value && type !== 'none' && categoryColors.has(value) ? [value] : []
-      )
+        value && type !== "none" && categoryColors.has(value) ? [value] : [],
+      ),
     ),
   ]
 
@@ -57,10 +57,10 @@ export function ChartLegend({
     const right =
       element.scrollWidth - element.clientWidth - element.scrollLeft > 1
 
-    setAvailableScroll((current) =>
+    setAvailableScroll(current =>
       current.left === left && current.right === right
         ? current
-        : { left, right }
+        : { left, right },
     )
   }
 
@@ -85,30 +85,30 @@ export function ChartLegend({
       ref={root}
       style={{
         paddingInlineStart:
-          legendPosition === 'left' ? Math.max(0, yAxisWidth - 8) : 0,
+          legendPosition === "left" ? Math.max(0, yAxisWidth - 8) : 0,
       }}
     >
       <ol
         aria-label="Chart series"
         className={cn(
-          'flex min-w-0 list-none items-center gap-1',
-          legendPosition === 'center' && 'mx-auto',
-          legendPosition === 'right' && 'ms-auto',
-          enableLegendSlider ? 'overflow-x-auto scrollbar-none' : 'flex-wrap'
+          "flex min-w-0 list-none items-center gap-1",
+          legendPosition === "center" && "mx-auto",
+          legendPosition === "right" && "ms-auto",
+          enableLegendSlider ? "overflow-x-auto scrollbar-none" : "flex-wrap",
         )}
         onScroll={updateScroll}
         ref={list}
       >
-        {categories.map((category) => {
+        {categories.map(category => {
           const selected = activeLegend === category
           const content = (
             <>
               <span
                 aria-hidden
                 className={cn(
-                  'shrink-0 rounded-xs',
-                  marker === 'line' ? 'h-[3px] w-3.5' : 'size-2',
-                  getColorClassName(categoryColors.get(category), 'bg')
+                  "shrink-0 rounded-xs",
+                  marker === "line" ? "h-[3px] w-3.5" : "size-2",
+                  getColorClassName(categoryColors.get(category), "bg"),
                 )}
               />
               {category}
@@ -118,8 +118,8 @@ export function ChartLegend({
             </>
           )
           const itemClassName = cn(
-            'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-1 text-xs text-ink-muted',
-            activeLegend && !selected && 'opacity-50'
+            "inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-1 text-xs text-ink-muted",
+            activeLegend && !selected && "opacity-50",
           )
 
           return (
@@ -129,10 +129,10 @@ export function ChartLegend({
                   aria-pressed={selected}
                   className={cn(
                     itemClassName,
-                    'hover:bg-surface-hover hover:text-ink',
-                    focusRing
+                    "hover:bg-surface-hover hover:text-ink",
+                    focusRing,
                   )}
-                  onClick={(event) => {
+                  onClick={event => {
                     event.stopPropagation()
                     onSelectCategory(category)
                   }}
@@ -150,14 +150,14 @@ export function ChartLegend({
       {enableLegendSlider &&
         (availableScroll.left || availableScroll.right) && (
           <div className="flex shrink-0 items-center">
-            {(['left', 'right'] as const).map((direction) => {
-              const Icon = direction === 'left' ? CaretLeftIcon : CaretRightIcon
+            {(["left", "right"] as const).map(direction => {
+              const Icon = direction === "left" ? CaretLeftIcon : CaretRightIcon
               return (
                 <button
                   aria-label={`Scroll chart legend ${direction}`}
                   className={cn(
-                    'rounded-sm p-1 text-ink-muted hover:bg-surface-hover disabled:opacity-40',
-                    focusRing
+                    "rounded-sm p-1 text-ink-muted hover:bg-surface-hover disabled:opacity-40",
+                    focusRing,
                   )}
                   disabled={!availableScroll[direction]}
                   key={direction}
@@ -165,8 +165,8 @@ export function ChartLegend({
                     const element = list.current
                     element?.scrollBy({
                       left:
-                        element.clientWidth * (direction === 'left' ? -1 : 1),
-                      behavior: 'smooth',
+                        element.clientWidth * (direction === "left" ? -1 : 1),
+                      behavior: "smooth",
                     })
                   }}
                   type="button"

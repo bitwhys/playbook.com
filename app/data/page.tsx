@@ -1,15 +1,15 @@
-import type { Metadata } from 'next'
-import { TableIcon } from '@phosphor-icons/react/ssr'
-import { ExplorationGrid } from '@/components/exploration-grid'
-import PageTemplate from '@/components/page-template'
-import { dataCatalog } from './catalog'
+import { TableIcon } from "@phosphor-icons/react/ssr"
+import type { Metadata } from "next"
+import { ExplorationGrid } from "@/components/exploration-grid"
+import PageTemplate from "@/components/page-template"
+import { dataCatalog } from "./catalog"
 
-export const metadata: Metadata = { title: 'Data' }
+export const metadata: Metadata = { title: "Data" }
 
 export default function Page() {
-  const items = Object.values(dataCatalog).map((entry) => ({
+  const items = Object.values(dataCatalog).map(entry => ({
     ...entry,
-    linkLabel: 'View sample table',
+    linkLabel: "View sample table",
     preview: (
       <div
         aria-hidden="true"

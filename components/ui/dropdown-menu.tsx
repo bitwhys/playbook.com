@@ -1,16 +1,16 @@
-'use client'
+"use client"
 
 // Adapted from Tremor Raw Dropdown Menu [v0.0.0].
-import { Menu } from '@base-ui/react/menu'
+import { Menu } from "@base-ui/react/menu"
 import {
   CaretRightIcon,
   CheckIcon,
   CircleIcon,
   MinusIcon,
   RadioButtonIcon,
-} from '@phosphor-icons/react'
-import { cn } from 'tailwind-variants'
-import type { StyledProps } from './control-styles'
+} from "@phosphor-icons/react"
+import { cn } from "tailwind-variants"
+import type { StyledProps } from "./control-styles"
 
 export const DropdownMenu = Menu.Root
 export const DropdownMenuTrigger = Menu.Trigger
@@ -20,7 +20,7 @@ export const DropdownMenuRadioGroup = Menu.RadioGroup
 
 type MenuPositioning = Pick<
   Menu.Positioner.Props,
-  'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding'
+  "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding"
 >
 
 type DropdownMenuContentProps = StyledProps<Menu.Popup.Props> & MenuPositioning
@@ -47,8 +47,8 @@ export function DropdownMenuContent({
         <Menu.Popup
           {...props}
           className={cn(
-            'max-h-(--available-height) min-w-40 origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface-raised p-1 text-ink shadow-lg outline-none transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none',
-            className
+            "max-h-(--available-height) min-w-40 origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface-raised p-1 text-ink shadow-lg outline-none transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+            className,
           )}
         />
       </Menu.Positioner>
@@ -57,7 +57,7 @@ export function DropdownMenuContent({
 }
 
 export function DropdownMenuSubMenuContent({
-  align = 'start',
+  align = "start",
   sideOffset = 4,
   ...props
 }: DropdownMenuContentProps) {
@@ -67,7 +67,7 @@ export function DropdownMenuSubMenuContent({
 }
 
 const itemStyles =
-  'relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-ink outline-none transition-colors data-checked:font-semibold data-disabled:cursor-not-allowed data-disabled:text-ink-disabled data-highlighted:bg-surface-hover'
+  "relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-ink outline-none transition-colors data-checked:font-semibold data-disabled:cursor-not-allowed data-disabled:text-ink-disabled data-highlighted:bg-surface-hover"
 
 export function DropdownMenuSubMenuTrigger({
   children,
@@ -77,7 +77,7 @@ export function DropdownMenuSubMenuTrigger({
   return (
     <Menu.SubmenuTrigger
       {...props}
-      className={cn(itemStyles, 'data-popup-open:bg-surface-hover', className)}
+      className={cn(itemStyles, "data-popup-open:bg-surface-hover", className)}
     >
       {children}
       <CaretRightIcon
@@ -127,9 +127,9 @@ export function DropdownMenuItem({
 
 type DropdownMenuCheckboxItemProps = Omit<
   StyledProps<Menu.CheckboxItem.Props>,
-  'checked'
+  "checked"
 > &
-  ItemDetails & { checked?: boolean | 'indeterminate' }
+  ItemDetails & { checked?: boolean | "indeterminate" }
 
 export function DropdownMenuCheckboxItem({
   checked,
@@ -140,19 +140,19 @@ export function DropdownMenuCheckboxItem({
   shortcut,
   ...props
 }: DropdownMenuCheckboxItemProps) {
-  const mixed = checked === 'indeterminate'
+  const mixed = checked === "indeterminate"
 
   return (
     <Menu.CheckboxItem
       {...props}
       {...(mixed
-        ? { 'aria-checked': 'mixed' as const, 'data-indeterminate': '' }
+        ? { "aria-checked": "mixed" as const, "data-indeterminate": "" }
         : {})}
       checked={mixed ? false : checked}
       className={cn(
         itemStyles,
-        'ps-8 data-indeterminate:font-semibold',
-        className
+        "ps-8 data-indeterminate:font-semibold",
+        className,
       )}
       closeOnClick={closeOnClick}
     >
@@ -176,26 +176,26 @@ export function DropdownMenuRadioItem({
   className,
   closeOnClick = true,
   hint,
-  iconType = 'radio',
+  iconType = "radio",
   shortcut,
   ...props
 }: StyledProps<Menu.RadioItem.Props> &
-  ItemDetails & { iconType?: 'check' | 'radio' }) {
+  ItemDetails & { iconType?: "check" | "radio" }) {
   return (
     <Menu.RadioItem
       {...props}
-      className={cn(itemStyles, 'group/radio ps-8', className)}
+      className={cn(itemStyles, "group/radio ps-8", className)}
       closeOnClick={closeOnClick}
     >
       <span className="absolute start-2 flex size-4 items-center justify-center">
-        {iconType === 'radio' && (
+        {iconType === "radio" && (
           <CircleIcon
             aria-hidden
             className="size-4 text-ink-muted group-data-checked/radio:hidden"
           />
         )}
         <Menu.RadioItemIndicator>
-          {iconType === 'radio' ? (
+          {iconType === "radio" ? (
             <RadioButtonIcon aria-hidden className="size-4 text-ink" />
           ) : (
             <CheckIcon aria-hidden className="size-4" />
@@ -211,13 +211,13 @@ export function DropdownMenuRadioItem({
 export function DropdownMenuLabel({
   className,
   ...props
-}: React.ComponentProps<'div'>) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       {...props}
       className={cn(
-        'px-2 py-1.5 text-xs font-medium text-ink-muted',
-        className
+        "px-2 py-1.5 text-xs font-medium text-ink-muted",
+        className,
       )}
     />
   )
@@ -230,7 +230,7 @@ export function DropdownMenuSeparator({
   return (
     <Menu.Separator
       {...props}
-      className={cn('-mx-1 my-1 border-t border-line', className)}
+      className={cn("-mx-1 my-1 border-t border-line", className)}
     />
   )
 }
@@ -238,13 +238,13 @@ export function DropdownMenuSeparator({
 export function DropdownMenuIconWrapper({
   className,
   ...props
-}: React.ComponentProps<'span'>) {
+}: React.ComponentProps<"span">) {
   return (
     <span
       {...props}
       className={cn(
-        'flex size-4 shrink-0 items-center justify-center text-ink-muted [&>svg]:size-full',
-        className
+        "flex size-4 shrink-0 items-center justify-center text-ink-muted [&>svg]:size-full",
+        className,
       )}
     />
   )
