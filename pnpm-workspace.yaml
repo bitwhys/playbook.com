@@ -1,3 +1,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+# Base UI's optional date-fns adapter is unused. DayPicker v8 requires v3.
+peerDependencyRules:
+  allowedVersions:
+    '@base-ui/react@1.9.0>date-fns': '3.6.0'
