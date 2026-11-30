@@ -135,6 +135,16 @@ export function SiteNavigation() {
         </NavigationMenu.Item>
         <NavigationMenu.Item>
           <NavigationMenu.Link
+            render={<Link href="/data" />}
+            active={pathname === '/data' || pathname.startsWith('/data/')}
+            closeOnClick
+            className={triggerClassName}
+          >
+            Data
+          </NavigationMenu.Link>
+        </NavigationMenu.Item>
+        <NavigationMenu.Item>
+          <NavigationMenu.Link
             render={<Link href="/notebooks" />}
             active={
               pathname === '/notebooks' || pathname.startsWith('/notebooks/')
