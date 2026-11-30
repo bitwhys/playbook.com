@@ -1,5 +1,15 @@
 import Link from 'next/link'
 import PageTemplate from '@/components/page-template'
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeaderCell,
+  TableRoot,
+  TableRow,
+} from '@/components/ui/table'
 
 type SampleTablePageProps = {
   title: string
@@ -21,42 +31,45 @@ export function SampleTablePage({
       contentLayout="full-width"
     >
       <div className="space-y-6 px-5 py-8 sm:px-8">
-        <div
+        <TableRoot
           role="region"
           aria-label={`${title} table`}
           tabIndex={0}
           className="overflow-x-auto rounded-lg border border-line bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2"
         >
-          <table className="w-full text-left text-sm whitespace-nowrap tabular-nums">
-            <caption className="border-b border-line px-4 py-3 text-left text-muted">
+          <Table className="caption-top border-b-0 text-left text-sm tabular-nums">
+            <TableCaption className="mt-0 border-b border-line px-4 py-3 text-left">
               Fictional sample data
-            </caption>
-            <thead className="border-b border-line bg-surface-raised">
-              <tr>
+            </TableCaption>
+            <TableHead className="border-b border-line bg-surface-raised">
+              <TableRow>
                 {columns.map((column) => (
-                  <th
+                  <TableHeaderCell
                     key={column}
                     scope="col"
-                    className="px-4 py-3 font-medium"
+                    className="border-b-0 py-3 font-medium"
                   >
                     {column}
-                  </th>
+                  </TableHeaderCell>
                 ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
+              </TableRow>
+            </TableHead>
+            <TableBody className="divide-line dark:divide-line">
               {rows.map((row) => (
-                <tr key={row.id}>
+                <TableRow key={row.id}>
                   {columns.map((column, index) => (
-                    <td key={column} className="px-4 py-3">
+                    <TableCell
+                      key={column}
+                      className="px-4 py-3 text-ink dark:text-ink"
+                    >
                       {row.cells[index]}
-                    </td>
+                    </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
+        </TableRoot>
         <Link
           href="/data"
           className="inline-block text-sm underline decoration-line underline-offset-4 hover:decoration-ink"
