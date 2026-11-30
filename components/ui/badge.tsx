@@ -1,12 +1,10 @@
 // Tremor Raw Badge [v0.0.0]
 
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
-
-import { cn as cx } from 'tailwind-variants'
+import { cn, tv, type VariantProps } from 'tailwind-variants'
 
 const badgeVariants = tv({
-  base: cx(
+  base: cn(
     'inline-flex items-center gap-x-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset'
   ),
   variants: {
@@ -48,7 +46,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     return (
       <span
         ref={forwardedRef}
-        className={cx(badgeVariants({ variant }), className)}
+        className={cn(badgeVariants({ variant }), className)}
 
         {...props}
       />

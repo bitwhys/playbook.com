@@ -4,7 +4,7 @@
 
 import React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { focusRing } from './control-styles'
 
 type Bar<T> = T & {
@@ -62,13 +62,13 @@ function BarListInner<T>(
   return (
     <div
       ref={forwardedRef}
-      className={cx('flex justify-between space-x-6', className)}
+      className={cn('flex justify-between space-x-6', className)}
       {...props}
     >
       <div className="relative w-full space-y-1.5">
         {sortedData.map((item, index) => (
           <div
-            className={cx(
+            className={cn(
               'group relative flex w-full items-center rounded-sm',
               rowHeight,
               onValueChange && 'hover:bg-surface-hover'
@@ -77,7 +77,7 @@ function BarListInner<T>(
           >
             <span
               aria-hidden
-              className={cx(
+              className={cn(
                 'absolute inset-y-0 start-0 rounded-sm bg-blue-200 dark:bg-blue-900',
                 showAnimation &&
                   'transition-[width] duration-500 motion-reduce:transition-none'
@@ -87,7 +87,7 @@ function BarListInner<T>(
             {onValueChange && (
               <button
                 aria-label={`Select ${item.name}`}
-                className={cx(
+                className={cn(
                   'absolute inset-0 cursor-pointer rounded-sm',
                   focusRing
                 )}
@@ -97,7 +97,7 @@ function BarListInner<T>(
             )}
             {item.href ? (
               <a
-                className={cx(
+                className={cn(
                   'relative z-10 mx-2 truncate rounded-sm text-sm text-ink hover:underline',
                   focusRing
                 )}
@@ -119,14 +119,14 @@ function BarListInner<T>(
         {sortedData.map((item, index) => (
           <div
             key={item.key ?? item.name}
-            className={cx(
+            className={cn(
               'flex items-center justify-end',
               rowHeight,
               index === sortedData.length - 1 ? 'mb-0' : 'mb-1.5'
             )}
           >
             <p
-              className={cx(
+              className={cn(
                 // base
                 'truncate whitespace-nowrap text-sm leading-none',
                 // text color

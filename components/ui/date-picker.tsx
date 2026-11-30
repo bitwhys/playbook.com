@@ -31,9 +31,7 @@ import {
 } from 'date-fns'
 import { enUS } from 'date-fns/locale'
 import * as React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
-
-import { cn as cx } from 'tailwind-variants'
+import { cn, tv, type VariantProps } from 'tailwind-variants'
 import { focusInput, focusRing, hasErrorInput } from './control-styles'
 
 import { Button } from './button'
@@ -77,7 +75,7 @@ const TimeSegment = ({ segment, state }: TimeSegmentProps) => {
     <div
       {...segmentProps}
       ref={ref}
-      className={cx(
+      className={cn(
         // base
         'relative block w-full appearance-none rounded-md border px-2.5 py-1.5 text-left uppercase tabular-nums shadow-xs outline-hidden transition sm:text-sm',
         // border color
@@ -102,7 +100,7 @@ const TimeSegment = ({ segment, state }: TimeSegmentProps) => {
     >
       <span
         aria-hidden="true"
-        className={cx(
+        className={cn(
           'pointer-events-none block w-full text-left text-gray-700 sm:text-sm',
           {
             hidden: !segment.isPlaceholder,
@@ -209,7 +207,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, TriggerProps>(
     return (
       <PopoverTrigger
         ref={forwardedRef}
-        className={cx(triggerStyles({ hasError }), className)}
+        className={cn(triggerStyles({ hasError }), className)}
         {...props}
       >
         <CalendarBlankIcon
@@ -237,7 +235,7 @@ function CalendarPopover({ className, ...props }: PopoverContentProps) {
   return (
     <PopoverContent
       {...props}
-      className={cx(
+      className={cn(
         'w-fit max-h-(--available-height) max-w-[95vw] overflow-auto overscroll-contain p-0 text-sm',
         className
       )}
@@ -288,7 +286,7 @@ const PresetContainer = <TPreset extends Preset, TValue>({
           <li key={index} className="sm:w-full sm:py-px">
             <button
               title={preset.label}
-              className={cx(
+              className={cn(
                 // base
                 'relative w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-sm border px-2.5 py-1.5 text-left text-base shadow-xs outline-hidden transition-all sm:border-none sm:py-2 sm:text-sm sm:shadow-none',
                 // text color

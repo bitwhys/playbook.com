@@ -1,9 +1,7 @@
 // Tremor Raw ProgressBar [v0.0.1]
 
 import React from 'react'
-import { tv, type VariantProps } from 'tailwind-variants'
-
-import { cn as cx } from 'tailwind-variants'
+import { cn, tv, type VariantProps } from 'tailwind-variants'
 
 const progressBarVariants = tv({
   slots: {
@@ -74,18 +72,18 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         aria-valuemax={safeMax}
         aria-valuemin={0}
         aria-valuenow={safeValue}
-        className={cx('flex w-full items-center', className)}
+        className={cn('flex w-full items-center', className)}
         role="progressbar"
         {...props}
       >
         <div
-          className={cx(
+          className={cn(
             'relative flex h-2 w-full items-center rounded-full',
             background()
           )}
         >
           <div
-            className={cx(
+            className={cn(
               'h-full flex-col rounded-full',
               bar(),
               showAnimation &&
@@ -98,7 +96,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         </div>
         {label ? (
           <span
-            className={cx(
+            className={cn(
               // base
               'ml-2 whitespace-nowrap text-sm font-medium leading-none',
               // text color

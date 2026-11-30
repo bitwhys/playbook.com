@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { focusInput, hasErrorInput } from './control-styles'
 
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -14,7 +14,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <textarea
         ref={forwardedRef}
-        className={cx(
+        className={cn(
           // base
           'flex min-h-16 w-full rounded-md border px-3 py-1.5 shadow-xs outline-hidden transition-colors sm:text-sm',
           // text color

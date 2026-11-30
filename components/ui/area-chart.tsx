@@ -31,7 +31,7 @@ import {
   getEndpointTicks,
   hasOnlyOneValueForKey,
 } from '@/lib/chart-utils'
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { ChartLegend } from './chart-legend'
 import {
   ChartTooltip,
@@ -229,7 +229,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
     return (
       <div
         ref={ref}
-        className={cx('h-80 w-full', className)}
+        className={cn('h-80 w-full', className)}
 
         {...other}
       >
@@ -255,7 +255,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
           >
             {showGridLines ? (
               <CartesianGrid
-                className={cx('stroke-gray-200 stroke-1 dark:stroke-gray-800')}
+                className={cn('stroke-gray-200 stroke-1 dark:stroke-gray-800')}
                 horizontal={true}
                 vertical={false}
               />
@@ -269,7 +269,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               ticks={startEndOnly ? getEndpointTicks(data, index) : undefined}
               fill=""
               stroke=""
-              className={cx(
+              className={cn(
                 // base
                 'text-xs',
                 // text fill
@@ -299,7 +299,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               tick={{ transform: 'translate(-3, 0)' }}
               fill=""
               stroke=""
-              className={cx(
+              className={cn(
                 // base
                 'text-xs',
                 // text fill
@@ -383,7 +383,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                 <React.Fragment key={category}>
                   <defs>
                     <linearGradient
-                      className={cx(
+                      className={cn(
                         getColorClassName(categoryColors.get(category), 'text')
                       )}
                       id={categoryId}
@@ -401,7 +401,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                     </linearGradient>
                   </defs>
                   <Area
-                    className={cx(
+                    className={cn(
                       getColorClassName(categoryColors.get(category), 'stroke')
                     )}
                     strokeOpacity={
@@ -420,7 +420,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                       } = props
                       return (
                         <Dot
-                          className={cx(
+                          className={cn(
                             'stroke-surface-raised',
                             onValueChange ? 'cursor-pointer' : '',
                             getColorClassName(
@@ -474,7 +474,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                             strokeLinecap={strokeLinecap}
                             strokeLinejoin={strokeLinejoin}
                             strokeWidth={strokeWidth}
-                            className={cx(
+                            className={cn(
                               'stroke-surface-raised',
                               onValueChange ? 'cursor-pointer' : '',
                               getColorClassName(
@@ -506,7 +506,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
             {onValueChange
               ? categories.map((category) => (
                   <Line
-                    className={cx('cursor-pointer')}
+                    className={cn('cursor-pointer')}
                     strokeOpacity={0}
                     key={`target-${category}`}
                     name={category}

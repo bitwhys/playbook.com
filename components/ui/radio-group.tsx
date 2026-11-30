@@ -6,7 +6,7 @@ import { Radio } from '@base-ui/react/radio'
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
 import React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import type { StyledProps } from './control-styles'
 import { focusRing } from './control-styles'
 
@@ -17,7 +17,7 @@ const RadioGroup = React.forwardRef<
   return (
     <RadioGroupPrimitive
       ref={forwardedRef}
-      className={cx('grid gap-2', className)}
+      className={cn('grid gap-2', className)}
 
       {...props}
     />
@@ -33,11 +33,11 @@ const RadioGroupIndicator = React.forwardRef<
   return (
     <Radio.Indicator
       ref={forwardedRef}
-      className={cx('flex items-center justify-center', className)}
+      className={cn('flex items-center justify-center', className)}
       {...props}
     >
       <div
-        className={cx(
+        className={cn(
           // base
           'size-1.5 shrink-0 rounded-full',
           // indicator
@@ -59,7 +59,7 @@ const RadioGroupItem = React.forwardRef<
   return (
     <Radio.Root
       ref={forwardedRef}
-      className={cx(
+      className={cn(
         'group relative flex size-4 appearance-none items-center justify-center outline-hidden',
         focusRing,
         className
@@ -67,7 +67,7 @@ const RadioGroupItem = React.forwardRef<
       {...props}
     >
       <div
-        className={cx(
+        className={cn(
           // base
           'flex size-4 shrink-0 items-center justify-center rounded-full border shadow-xs',
           // border color

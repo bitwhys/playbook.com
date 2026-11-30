@@ -6,7 +6,7 @@ import { Drawer as DrawerPrimitives } from '@base-ui/react/drawer'
 import { XIcon } from '@phosphor-icons/react'
 import * as React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { type StyledProps } from './control-styles'
 
 import { Button } from './button'
@@ -28,7 +28,7 @@ const DrawerOverlay = React.forwardRef<
     <DrawerPrimitives.Backdrop
       {...props}
       ref={forwardedRef}
-      className={cx(
+      className={cn(
         'fixed inset-0 z-50 bg-black/50 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none',
         className
       )}
@@ -49,7 +49,7 @@ const DrawerContent = React.forwardRef<
         <DrawerPrimitives.Popup
           {...props}
           ref={forwardedRef}
-          className={cx(
+          className={cn(
             'pointer-events-auto flex h-full w-full flex-col overflow-y-auto rounded-md border border-line bg-surface-raised p-4 text-ink shadow-lg outline-none transition-[opacity,translate] data-ending-style:translate-x-full data-ending-style:opacity-0 data-starting-style:translate-x-full data-starting-style:opacity-0 data-swiping:transition-none motion-reduce:transition-none sm:max-w-lg sm:p-6',
             'translate-x-(--drawer-swipe-movement-x)',
             className
@@ -72,7 +72,7 @@ const DrawerHeader = React.forwardRef<
       className="-mx-6 flex items-start justify-between gap-x-4 border-b border-gray-200 px-6 pb-4 dark:border-gray-900"
       {...props}
     >
-      <div className={cx('mt-1 flex flex-col gap-y-1', className)}>
+      <div className={cn('mt-1 flex flex-col gap-y-1', className)}>
         {children}
       </div>
       <DrawerPrimitives.Close
@@ -93,7 +93,7 @@ const DrawerTitle = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <DrawerPrimitives.Title
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       // base
       'text-base font-semibold',
       // text color
@@ -110,7 +110,7 @@ const DrawerBody = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<'div'>
 >(({ className, ...props }, ref) => {
-  return <div ref={ref} className={cx('flex-1 py-4', className)} {...props} />
+  return <div ref={ref} className={cn('flex-1 py-4', className)} {...props} />
 })
 
 DrawerBody.displayName = 'Drawer.Body'
@@ -124,7 +124,7 @@ const DrawerDescription = React.forwardRef<
   return (
     <DrawerPrimitives.Description
       ref={forwardedRef}
-      className={cx('text-ink-muted', className)}
+      className={cn('text-ink-muted', className)}
       {...props}
     />
   )
@@ -138,7 +138,7 @@ const DrawerFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div
-      className={cx(
+      className={cn(
         'flex flex-col-reverse border-t border-gray-200 pt-4 sm:flex-row sm:justify-end sm:space-x-2 dark:border-gray-900',
         className
       )}

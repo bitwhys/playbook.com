@@ -3,10 +3,10 @@
 import { Popover, PopoverAnchor, PopoverContent } from './popover'
 import * as React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { focusRing } from './control-styles'
 
-const shortcutStyles = cx(
+const shortcutStyles = cn(
   'hidden h-6 select-none items-center justify-center rounded-md bg-ink-inverse/15 px-2 font-mono text-xs text-ink-inverse/70 ring-1 ring-inset ring-ink-inverse/20 transition sm:flex'
 )
 
@@ -48,7 +48,7 @@ const CommandBarValue = React.forwardRef<
   return (
     <div
       ref={ref}
-      className={cx(
+      className={cn(
         'px-3 py-2.5 text-sm tabular-nums text-ink-inverse/80',
         className
       )}
@@ -65,7 +65,7 @@ const CommandBarBar = React.forwardRef<
   return (
     <div
       ref={ref}
-      className={cx(
+      className={cn(
         'relative flex items-center rounded-lg bg-ink px-1 shadow-lg shadow-black/30 dark:ring-1 dark:ring-white/10',
         className
       )}
@@ -82,7 +82,7 @@ const CommandBarSeperator = React.forwardRef<
   return (
     <div
       ref={ref}
-      className={cx('h-4 w-px bg-gray-700', className)}
+      className={cn('h-4 w-px bg-gray-700', className)}
       {...props}
     />
   )
@@ -144,7 +144,7 @@ const CommandBarCommand = React.forwardRef<HTMLButtonElement, CommandProps>(
 
     return (
       <span
-        className={cx(
+        className={cn(
           'flex items-center gap-x-2 rounded-lg bg-ink p-1 text-base font-medium text-ink-inverse outline-hidden transition focus:z-10 sm:text-sm',
           'sm:last-of-type:-mr-1',
           className
@@ -156,7 +156,7 @@ const CommandBarCommand = React.forwardRef<HTMLButtonElement, CommandProps>(
           aria-keyshortcuts={shortcut.shortcut}
           onClick={action}
           disabled={disabled}
-          className={cx(
+          className={cn(
             // base
             'flex items-center gap-x-2 rounded-md px-1 py-1 hover:bg-ink-inverse/15',
             // focus

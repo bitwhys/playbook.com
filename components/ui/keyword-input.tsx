@@ -2,7 +2,7 @@
 'use client'
 
 import React from 'react'
-import { cn as cx, tv, type VariantProps } from 'tailwind-variants'
+import { cn, tv, type VariantProps } from 'tailwind-variants'
 import { focusInput, hasErrorInput } from './control-styles'
 
 const inputStyles = tv({
@@ -47,12 +47,12 @@ const KeywordInput = React.forwardRef<HTMLInputElement, InputProps>(
     forwardedRef
   ) => {
     return (
-      <div className={cx('relative w-full', className)}>
+      <div className={cn('relative w-full', className)}>
         <input
           ref={forwardedRef}
           type={type}
           aria-invalid={hasError || undefined}
-          className={cx(
+          className={cn(
             'block ps-8',
             inputStyles({ hasError }),
             inputClassName

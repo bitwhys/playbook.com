@@ -6,7 +6,7 @@ import { Accordion as AccordionPrimitives } from '@base-ui/react/accordion'
 import { CaretDownIcon } from '@phosphor-icons/react'
 import React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import type { StyledProps } from './control-styles'
 
 const Accordion = AccordionPrimitives.Root
@@ -19,7 +19,7 @@ const AccordionTrigger = React.forwardRef<
 >(({ className, children, ...props }, forwardedRef) => (
   <AccordionPrimitives.Header className="flex">
     <AccordionPrimitives.Trigger
-      className={cx(
+      className={cn(
         // base
         'group flex flex-1 cursor-pointer items-center justify-between py-3 text-left text-sm font-medium leading-none',
         // text color
@@ -35,7 +35,7 @@ const AccordionTrigger = React.forwardRef<
     >
       {children}
       <CaretDownIcon
-        className={cx(
+        className={cn(
           // base
           'size-5 shrink-0 transition-transform duration-150 group-data-panel-open:rotate-180',
           // text color
@@ -58,13 +58,13 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, forwardedRef) => (
   <AccordionPrimitives.Panel
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-150 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none'
     )}
     {...props}
   >
     <div
-      className={cx(
+      className={cn(
         // base
         'overflow-hidden pb-4 text-sm',
         // text color
@@ -85,7 +85,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <AccordionPrimitives.Item
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       // base
       'overflow-hidden border-b first:mt-0',
       // border color

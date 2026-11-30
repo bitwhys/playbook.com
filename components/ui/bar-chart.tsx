@@ -30,7 +30,7 @@ import {
   getYAxisDomain,
   getEndpointTicks,
 } from '@/lib/chart-utils'
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { ChartLegend } from './chart-legend'
 import { ChartTooltip, normalizeChartTooltip } from './chart-tooltip'
 
@@ -194,7 +194,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
     return (
       <div
         ref={forwardedRef}
-        className={cx('h-80 w-full', className)}
+        className={cn('h-80 w-full', className)}
 
         {...other}
       >
@@ -222,7 +222,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
           >
             {showGridLines ? (
               <CartesianGrid
-                className={cx('stroke-gray-200 stroke-1 dark:stroke-gray-800')}
+                className={cn('stroke-gray-200 stroke-1 dark:stroke-gray-800')}
                 horizontal={layout !== 'vertical'}
                 vertical={layout === 'vertical'}
               />
@@ -235,7 +235,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
               }}
               fill=""
               stroke=""
-              className={cx(
+              className={cn(
                 // base
                 'text-xs',
                 // text fill
@@ -282,7 +282,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
               tickLine={false}
               fill=""
               stroke=""
-              className={cx(
+              className={cn(
                 // base
                 'text-xs',
                 // text fill
@@ -365,7 +365,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
             ) : null}
             {categories.map((category) => (
               <Bar
-                className={cx(
+                className={cn(
                   getColorClassName(categoryColors.get(category), 'fill'),
                   onValueChange ? 'cursor-pointer' : ''
                 )}

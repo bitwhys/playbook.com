@@ -2,7 +2,7 @@
 
 import React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 
 type DividerProps = React.ComponentPropsWithoutRef<'div'>
 
@@ -10,7 +10,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
   ({ className, children, ...props }, forwardedRef) => (
     <div
       ref={forwardedRef}
-      className={cx(
+      className={cn(
         // base
         'mx-auto my-6 flex w-full items-center justify-between gap-3 text-sm',
         // text color
@@ -23,7 +23,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
       {children ? (
         <>
           <div
-            className={cx(
+            className={cn(
               // base
               'h-px w-full',
               // background color
@@ -32,7 +32,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
           />
           <div className="whitespace-nowrap text-inherit">{children}</div>
           <div
-            className={cx(
+            className={cn(
               // base
               'h-px w-full',
               // background color
@@ -42,7 +42,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
         </>
       ) : (
         <div
-          className={cx(
+          className={cn(
             // base
             'h-px w-full',
             // backround color

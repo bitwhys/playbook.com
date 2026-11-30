@@ -11,7 +11,7 @@ import {
 } from '@phosphor-icons/react'
 import React from 'react'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import type { StyledProps } from './control-styles'
 import { focusInput, hasErrorInput } from './control-styles'
 
@@ -25,7 +25,7 @@ const SelectValue = SelectPrimitives.Value
 SelectValue.displayName = 'SelectValue'
 
 const selectTriggerStyles = [
-  cx(
+  cn(
     // base
     'group/trigger flex w-full select-none items-center justify-between gap-2 truncate rounded-md border px-3 py-2 shadow-xs outline-hidden transition text-base sm:text-sm',
     // border color
@@ -58,7 +58,7 @@ const SelectTrigger = React.forwardRef<
   return (
     <SelectPrimitives.Trigger
       ref={forwardedRef}
-      className={cx(
+      className={cn(
         selectTriggerStyles,
         hasError ? hasErrorInput : '',
         className
@@ -69,7 +69,7 @@ const SelectTrigger = React.forwardRef<
       <span className="truncate">{children}</span>
       <SelectPrimitives.Icon>
         <CaretUpDownIcon
-          className={cx(
+          className={cn(
             // base
             'size-4 shrink-0',
             // text color
@@ -93,7 +93,7 @@ const SelectScrollUpButton = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <SelectPrimitives.ScrollUpArrow
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       'flex cursor-default items-center justify-center py-1',
       className
     )}
@@ -112,7 +112,7 @@ const SelectScrollDownButton = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <SelectPrimitives.ScrollDownArrow
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       'flex cursor-default items-center justify-center py-1',
       className
     )}
@@ -162,7 +162,7 @@ const SelectContent = React.forwardRef<
         <SelectPrimitives.Popup
           {...props}
           ref={forwardedRef}
-          className={cx(
+          className={cn(
             'min-w-(--anchor-width) max-w-[95vw] overflow-hidden rounded-md border border-line bg-surface-raised text-ink shadow-xl transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none',
             className
           )}
@@ -188,7 +188,7 @@ const SelectGroupLabel = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <SelectPrimitives.GroupLabel
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       // base
       'px-3 py-2 text-xs font-medium tracking-wide',
       // text color
@@ -208,7 +208,7 @@ const SelectItem = React.forwardRef<
   return (
     <SelectPrimitives.Item
       ref={forwardedRef}
-      className={cx(
+      className={cn(
         // base
         'grid cursor-pointer grid-cols-[1fr_20px] gap-x-2 rounded-sm px-3 py-2 outline-hidden transition-colors data-selected:font-semibold sm:text-sm',
         // text color
@@ -244,7 +244,7 @@ const SelectSeparator = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <SelectPrimitives.Separator
     ref={forwardedRef}
-    className={cx(
+    className={cn(
       // base
       '-mx-1 my-1 h-px',
       // background color

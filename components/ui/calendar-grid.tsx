@@ -20,7 +20,7 @@ import {
   type DayProps,
 } from 'react-day-picker'
 
-import { cn as cx } from 'tailwind-variants'
+import { cn } from 'tailwind-variants'
 import { focusRing } from './control-styles'
 
 interface NavigationButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
@@ -43,7 +43,7 @@ const NavigationButton = React.forwardRef<
         ref={forwardedRef}
         type="button"
         disabled={disabled}
-        className={cx(
+        className={cn(
           'flex size-8 shrink-0 select-none items-center justify-center rounded-sm border p-1 outline-hidden transition sm:size-[30px]',
           // text color
           'text-gray-600 hover:text-gray-800',
@@ -108,7 +108,7 @@ const Calendar = ({
       numberOfMonths={numberOfMonths}
       locale={locale}
       showOutsideDays={numberOfMonths === 1 ? true : false}
-      className={cx(className)}
+      className={cn(className)}
       classNames={{
         months: 'flex space-y-0',
         month: 'space-y-4 p-3',
@@ -117,14 +117,14 @@ const Calendar = ({
         head_cell:
           'w-9 font-medium text-sm sm:text-xs text-center text-ink-placeholder pb-2',
         row: 'w-full mt-0.5',
-        cell: cx('relative p-0 text-center focus-within:relative', 'text-ink'),
-        day: cx(
+        cell: cn('relative p-0 text-center focus-within:relative', 'text-ink'),
+        day: cn(
           'size-9 rounded-sm text-sm text-ink',
           'hover:bg-surface-hover',
           focusRing
         ),
         day_today: 'font-semibold',
-        day_selected: cx(
+        day_selected: cn(
           'rounded-sm',
           'aria-selected:bg-primary aria-selected:text-primary-foreground',
           'dark:aria-selected:bg-blue-500 dark:aria-selected:text-gray-50'
@@ -132,7 +132,7 @@ const Calendar = ({
         day_disabled:
           'text-gray-300! dark:text-gray-700! line-through disabled:hover:bg-transparent',
         day_outside: 'text-ink-placeholder',
-        day_range_middle: cx(
+        day_range_middle: cn(
           'rounded-none!',
           'aria-selected:bg-surface-selected! aria-selected:text-ink!'
         ),
@@ -264,7 +264,7 @@ const Calendar = ({
             return (
               <div
                 {...divProps}
-                className={cx(
+                className={cn(
                   'flex items-center justify-center',
                   divProps.className
                 )}
@@ -287,12 +287,12 @@ const Calendar = ({
                 format(date, 'PPPP', { locale })
               }
               type="button"
-              className={cx('relative', buttonClassName)}
+              className={cn('relative', buttonClassName)}
             >
               {buttonChildren}
               {today && (
                 <span
-                  className={cx(
+                  className={cn(
                     'absolute inset-x-1/2 bottom-1.5 h-0.5 w-4 -translate-x-1/2 rounded-[2px]',
                     {
                       'bg-primary': !selected,
