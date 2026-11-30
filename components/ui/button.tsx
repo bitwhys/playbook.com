@@ -10,7 +10,7 @@ export const buttonVariants = tv({
   base: "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border text-base font-medium whitespace-nowrap transition-shadow outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-64 data-loading:text-transparent data-loading:select-none sm:text-sm pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
   defaultVariants: {
     size: 'default',
-    variant: 'default',
+    variant: 'primary',
   },
   variants: {
     size: {
@@ -28,6 +28,10 @@ export const buttonVariants = tv({
       xs: "h-7 gap-1 rounded-md px-[calc(--spacing(2)-1px)] text-sm before:rounded-[calc(var(--radius-md)-1px)] sm:h-6 sm:text-xs [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5",
     },
     variant: {
+      primary:
+        'border-transparent bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 data-pressed:bg-primary/90 *:data-[slot=button-loading-indicator]:text-primary-foreground',
+      light:
+        'border-transparent bg-surface-sunken text-ink hover:bg-surface-hover data-pressed:bg-surface-active *:data-[slot=button-loading-indicator]:text-ink',
       default:
         'border-primary bg-primary text-primary-foreground shadow-xs shadow-primary/24 not-disabled:inset-shadow-[0_1px_--theme(--color-white/16%)] hover:bg-primary/90 data-pressed:bg-primary/90 *:data-[slot=button-loading-indicator]:text-primary-foreground [:active,[data-pressed]]:inset-shadow-[0_1px_--theme(--color-black/8%)] [:disabled,:active,[data-pressed]]:shadow-none',
       destructive:
@@ -40,7 +44,7 @@ export const buttonVariants = tv({
       outline:
         'border-line-strong bg-surface-raised text-ink shadow-xs/5 not-dark:bg-clip-padding not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/4%)] hover:bg-accent/50 data-pressed:bg-accent/50 *:data-[slot=button-loading-indicator]:text-ink dark:bg-input/32 dark:not-disabled:before:shadow-[0_-1px_--theme(--color-white/2%)] dark:not-disabled:not-active:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)] dark:hover:bg-input/64 dark:data-pressed:bg-input/64 [:disabled,:active,[data-pressed]]:shadow-none',
       secondary:
-        'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/90 data-pressed:bg-secondary/90 *:data-[slot=button-loading-indicator]:text-secondary-foreground [:active,[data-pressed]]:bg-secondary/80',
+        'border-line-strong bg-surface-raised text-ink shadow-xs hover:bg-surface-hover data-pressed:bg-surface-active *:data-[slot=button-loading-indicator]:text-ink',
     },
   },
 })
@@ -49,6 +53,7 @@ export interface ButtonProps extends useRender.ComponentProps<'button'> {
   variant?: VariantProps<typeof buttonVariants>['variant']
   size?: VariantProps<typeof buttonVariants>['size']
   loading?: boolean
+  loadingText?: string
 }
 
 export function Button({
@@ -58,9 +63,11 @@ export function Button({
   render,
   children,
   loading = false,
+  loadingText,
   disabled: disabledProp,
   ...props
 }: ButtonProps): React.ReactElement {
+  const showsLoadingText = loading && Boolean(loadingText)
   const isDisabled: boolean = Boolean(loading || disabledProp)
   const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>['type'] =
     render ? undefined : 'button'
@@ -68,18 +75,22 @@ export function Button({
   const defaultProps = {
     children: (
       <>
-        {children}
+        {showsLoadingText ? loadingText : children}
         {loading && (
           <Spinner
-            className="pointer-events-none absolute"
+            className={cn(
+              'pointer-events-none',
+              !showsLoadingText && 'absolute'
+            )}
             data-slot="button-loading-indicator"
           />
         )}
       </>
     ),
     className: cn(buttonVariants({ className, size, variant })),
+    'aria-busy': loading || undefined,
     'aria-disabled': loading || undefined,
-    'data-loading': loading ? '' : undefined,
+    'data-loading': loading && !showsLoadingText ? '' : undefined,
     'data-slot': 'button',
     disabled: isDisabled,
     type: typeValue,

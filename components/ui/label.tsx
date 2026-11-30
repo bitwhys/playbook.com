@@ -7,14 +7,19 @@ import { cn } from 'tailwind-variants'
 
 export function Label({
   className,
+  disabled,
   render,
   ...props
-}: useRender.ComponentProps<'label'>): React.ReactElement {
+}: useRender.ComponentProps<'label'> & {
+  disabled?: boolean
+}): React.ReactElement {
   const defaultProps = {
     className: cn(
-      'inline-flex items-center gap-2 font-medium text-base/4.5 text-ink sm:text-sm/4',
+      'inline-flex items-center gap-2 font-medium text-sm/5 text-ink',
+      disabled && 'cursor-not-allowed text-ink-disabled',
       className
     ),
+    'aria-disabled': disabled || undefined,
     'data-slot': 'label',
   }
 

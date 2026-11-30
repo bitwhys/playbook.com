@@ -16,10 +16,12 @@
   --color-foreground: var(--color-ink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--color-gray-11);
-  --color-primary: var(--foreground);
-  --color-primary-foreground: var(--background);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-surface);
   --color-accent: var(--color-gray-4);
-  --color-accent-foreground: var(--foreground);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-danger-9);
+  --color-destructive-foreground: var(--color-danger-11);
   --color-input: var(--line);
   --color-ring: var(--color-gray-8);
 }
