@@ -36,6 +36,13 @@ export type Exploration = {
 // Sample entries for verifying the index and detail layouts.
 export const explorations: readonly Exploration[] = [
   {
+    slug: 'win-shares',
+    category: 'nba',
+    title: 'Follow the points into wins',
+    description:
+      'Trace offensive win shares, one calculation at a time. Then change an input and follow the difference.',
+  },
+  {
     slug: 'the-shape-of-a-shot',
     category: 'nba',
     title: 'The shape of a shot',

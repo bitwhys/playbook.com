@@ -9,7 +9,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
   return explorations
-    .filter((entry) => entry.category === 'nba')
+    .filter((entry) => entry.category === 'nba' && entry.slug !== 'win-shares')
     .map((entry) => ({ slug: entry.slug }))
 }
 

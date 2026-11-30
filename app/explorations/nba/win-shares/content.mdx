@@ -1,0 +1,37 @@
+import { WinSharesBranches } from './win-shares-branches'
+import { WinSharesExplorer } from './win-shares-explorer'
+
+How does offensive production become a share of wins? Start with estimated
+points produced, subtract a baseline for the possessions used, and convert the
+remaining points into offensive win shares.
+
+This walkthrough uses **illustrative inputs, not an observed player season**.
+Follow the calculation first. Then try changing just one quantity.
+
+<WinSharesExplorer />
+
+## Where defense joins the story
+
+Offense is one branch. Defense has its own estimate of marginal contribution.
+Both branches use the same marginal points per win conversion before they merge.
+
+<WinSharesBranches />
+
+## Read the result as an estimate
+
+Win shares estimate contributions in units of wins; they do not identify games
+an individual player won. Team totals need not equal actual wins, and marginal
+contributions can be negative.
+
+The formulas here follow Basketball-Reference’s **1977–78 onward NBA method**.
+Earlier seasons use different procedures. Points produced and offensive
+possessions are themselves derived estimates based on Dean Oliver’s work;
+points produced is not simply points scored. This lesson starts from those
+estimates rather than reconstructing them from a box score.
+
+- [Basketball-Reference: NBA Win Shares methodology](https://www.basketball-reference.com/about/ws.html)
+- [Why the points-per-win conversion includes team pace](https://www.basketball-reference.com/blog/index7999.html?p=3600)
+
+Changing one estimate while holding everything else fixed is a sensitivity
+experiment. It does not establish that a corresponding player season is possible,
+or predict how teammates, possessions, and opponents would respond.
